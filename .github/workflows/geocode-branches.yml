@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install Japanese address normalizer
-        run: npm install --no-save --package-lock=false @geolonia/normalize-japanese-addresses
+        run: npm install --no-save --package-lock=false @geolonia/normalize-japanese-addresses@3.1.3
       - name: Resolve missing reference coordinates
         run: |
           node --input-type=module <<'JS'
@@ -28,15 +28,38 @@ jobs:
           import fs from 'node:fs';
           const rows=JSON.parse(fs.readFileSync('branches.json','utf8'));
           const coords=JSON.parse(fs.readFileSync('coordinates.json','utf8'));
+          const meta=fs.existsSync('coordinate-sources.json')?JSON.parse(fs.readFileSync('coordinate-sources.json','utf8')):{};
+          const valid=(lat,lng)=>lat!=null&&lng!=null&&Number(lat)>=20&&Number(lat)<=46&&Number(lng)>=122&&Number(lng)<=154;
           for(const addr of new Set(rows.map(x=>x.address))){
             if(coords[addr]) continue;
             try {
-              const x=await normalize(addr);
-              console.log(addr,JSON.stringify(x));
-              if(x.level>=3 && x.lat!=null && x.lng!=null && Number(x.lat)>=20 && Number(x.lat)<=46 && Number(x.lng)>=122 && Number(x.lng)<=154){
-                coords[addr]=[Number(x.lat),Number(x.lng)];
+              const x=await normalize(addr,{level:3});
+              const p=x.point;
+              if(x.level>=3 && p?.level>=3 && addr.startsWith(x.pref) && valid(p.lat,p.lng)){
+                coords[addr]=[Number(p.lat),Number(p.lng)];
+                meta[addr]={source:'Geolonia / ABR',precision:'町丁目代表点',matched:x.pref+x.city+x.town};
               }
             } catch(e){console.log(addr,String(e));}
+            if(!coords[addr]){
+              try {
+                const r=await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q='+encodeURIComponent(addr),{signal:AbortSignal.timeout(12000)});
+                if(!r.ok) throw Error(r.status);
+                const data=await r.json();
+                const norm=s=>s.normalize('NFKC').replace(/丁目|番地|番|号|[\s-]/g,'');
+                for(const x of data){
+                  const title=x.properties.title;
+                  if(title.length<8||!norm(addr).startsWith(norm(title))) continue;
+                  const [lng,lat]=x.geometry.coordinates;
+                  if(valid(lat,lng)){
+                    coords[addr]=[lat,lng];
+                    meta[addr]={source:'国土地理院',precision:'住所検索参考点',matched:title};
+                    break;
+                  }
+                }
+              }catch(e){console.log(addr,String(e));}
+            }
+            fs.writeFileSync('coordinates.json',JSON.stringify(coords,null,2)+'\n');
+            fs.writeFileSync('coordinate-sources.json',JSON.stringify(meta,null,2)+'\n');
           }
           fs.writeFileSync('coordinates.json',JSON.stringify(coords,null,2)+'\n');
           console.log('Matched',rows.filter(x=>coords[x.address]).length,rows.length);
@@ -46,6 +69,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add coordinates.json
+          if test -f coordinate-sources.json; then git add coordinate-sources.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Cache reference branch coordinates"
             git push
