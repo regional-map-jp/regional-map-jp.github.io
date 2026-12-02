@@ -1,0 +1,56 @@
+name: Geocode branch addresses
+on:
+  push:
+    paths:
+      - '.github/workflows/geocode-branches.yml'
+      - 'branches.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: branch-geocoding
+  cancel-in-progress: false
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve missing reference coordinates
+        shell: python
+        run: |
+          import json, urllib.request, urllib.parse, time, re, unicodedata
+          from pathlib import Path
+          rows=json.loads(Path('branches.json').read_text())
+          p=Path('coordinates.json')
+          coords=json.loads(p.read_text()) if p.exists() else {}
+          def norm(s):
+              return re.sub(r'[\sー－−‐-]', '', unicodedata.normalize('NFKC',s))
+          for addr in sorted({x['address'] for x in rows}):
+              if addr in coords: continue
+              try:
+                  url='https://msearch.gsi.go.jp/address-search/AddressSearch?q='+urllib.parse.quote(addr)
+                  with urllib.request.urlopen(url,timeout=15) as r:
+                      data=json.load(r)
+                  for x in data:
+                      title=x['properties']['title']
+                      a,b=norm(addr),norm(title)
+                      if len(b)<8 or not (a.startswith(b) or b.startswith(a)): continue
+                      lon,lat=x['geometry']['coordinates']
+                      if 20<=lat<=46 and 122<=lon<=154:
+                          coords[addr]=[lat,lon]
+                          break
+              except Exception as e:
+                  print(type(e).__name__)
+              time.sleep(1)
+          p.write_text(json.dumps(coords,ensure_ascii=False,indent=2)+'\n')
+          print('Matched',sum(x['address'] in coords for x in rows),'/',len(rows))
+      - name: Save reference coordinates
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add coordinates.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Cache reference branch coordinates"
+            git push
+          fi
