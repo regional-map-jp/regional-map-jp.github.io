@@ -15,16 +15,27 @@ jobs:
       - name: Resolve addresses
         run: |
           python - <<'PY'
-          import json, urllib.request, urllib.parse, time, pathlib
+          import json, urllib.request, urllib.parse, time, pathlib, re, unicodedata
           f=pathlib.Path('coordinates.json')
           coords=json.loads(f.read_text()) if f.exists() else {}
+          def norm(s):
+              s=unicodedata.normalize('NFKC',s)
+              s=re.sub(r'〒?\d{3}-\d{4}\s*','',s)
+              s=re.sub(r'(\d+)(丁目|番地|番|号)',r'\1-',s)
+              return re.sub(r'[\s‐−ー-]+','-',s).strip('-')
           for addr in sorted({x['address'] for x in json.load(open('branches.json'))}):
               if addr in coords: continue
               try:
                   url='https://msearch.gsi.go.jp/address-search/AddressSearch?q='+urllib.parse.quote(addr)
                   with urllib.request.urlopen(url,timeout=12) as r: a=json.load(r)
-                  if a and a[0]['properties']['title'] in addr:
-                      coords[addr]=a[0]['geometry']['coordinates'][::-1]
+                  for candidate in a:
+                      title=candidate['properties']['title']
+                      t=norm(title)
+                      n=norm(addr)
+                      if len(t)>=8 and re.search(r'\d',t) and (n==t or n.startswith(t+'-') or n.startswith(t+'(')):
+                          coords[addr]=candidate['geometry']['coordinates'][::-1]
+                          break
+                  if addr not in coords: print('Unresolved',addr,[x['properties']['title'] for x in a[:3]])
               except Exception as e: print(addr,str(e))
               time.sleep(0.5)
           f.write_text(json.dumps(coords,ensure_ascii=False,indent=2))
