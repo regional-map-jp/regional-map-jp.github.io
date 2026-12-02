@@ -4,336 +4,909 @@
     "name": "札幌第一支店",
     "address": "北海道札幌市中央区北3条西2丁目6",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "札幌第二支店",
     "address": "北海道札幌市中央区北3条西2丁目6",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "千歳支店",
-    "address": "北海道千歳市千代田町6丁目20",
+    "address": "北海道千歳市千代田町6丁目20番地第12",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "旭川支店",
     "address": "北海道旭川市二条通9丁目228-2",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "北見支店",
     "address": "北海道北見市とん田東町397",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "函館支店",
     "address": "北海道函館市若松町14-10",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "八雲支店",
     "address": "北海道二海郡八雲町東雲町115-6",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "釧路支店",
     "address": "北海道釧路市黒金町7-4-1",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "帯広支店",
     "address": "北海道帯広市大通南9-4",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "仙台支店",
     "address": "宮城県仙台市青葉区一番町2-5-27",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "石巻支店",
     "address": "宮城県石巻市穀町6-17",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "古川支店",
     "address": "宮城県大崎市古川幸町1-6-12",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "青森支店",
     "address": "青森県青森市橋本2丁目19-3",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "弘前支店",
     "address": "青森県弘前市大字大清水4丁目9-3",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "八戸支店",
     "address": "青森県八戸市柏崎1丁目11-18",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "むつ支店",
     "address": "青森県むつ市金谷1-9-25",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "盛岡支店",
     "address": "岩手県盛岡市大通3-3-10",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "北上支店",
     "address": "岩手県北上市大通り2-3-13",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "大船渡支店",
     "address": "岩手県大船渡市赤崎町字諏訪前37-1",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "久慈支店",
     "address": "岩手県久慈市長内町23-40-11",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "秋田支店",
     "address": "秋田県秋田市山王2-1-43",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "山形支店",
     "address": "山形県山形市旅篭町3-2-10",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "庄内酒田支店",
     "address": "山形県酒田市大宮町3-1-6",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "米沢支店",
     "address": "山形県米沢市金池2-2-8",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "郡山支店",
     "address": "福島県郡山市堤下町11-6",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "いわき支店",
     "address": "福島県いわき市平上荒川字長尾74-8",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "相双支店",
     "address": "福島県南相馬市原町区東町1-85",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "高崎支店",
     "address": "群馬県高崎市問屋町3-5-3",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "新潟支店",
     "address": "新潟県新潟市中央区上所上1-1-25",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "上越支店",
     "address": "新潟県妙高市栗原4丁目7番76号",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "下越支店",
     "address": "新潟県新発田市三日市474",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "佐渡支店",
     "address": "新潟県佐渡市河原田諏訪町80-4",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "甲府支店",
     "address": "山梨県甲府市相生2-3-16",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "長野支店",
     "address": "長野県長野市北尾張部710-1",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "宇都宮支店",
     "address": "栃木県宇都宮市泉町6-20",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "那須塩原支店",
     "address": "栃木県那須塩原市西大和1-8",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "水戸支店",
     "address": "茨城県水戸市南町2-6-18",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "結城支店",
     "address": "茨城県結城市結城7029-1",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "千葉支店",
     "address": "千葉県千葉市中央区中央4-7-4",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "茂原支店",
     "address": "千葉県茂原市千代田町2丁目6-6",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "木更津支店",
     "address": "千葉県木更津市東中央3-6-1",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "埼玉支店",
     "address": "埼玉県さいたま市大宮区東町2-20",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "千代田支店",
     "address": "東京都千代田区神田錦町3-11-1",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "立川支店",
     "address": "東京都立川市曙町2-35-2",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "練馬支店",
     "address": "東京都練馬区石神井町3-25-8",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "横浜支店",
     "address": "神奈川県横浜市神奈川区栄町7-1",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "横須賀支店",
     "address": "神奈川県横須賀市大滝町2-16",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
   },
   {
     "company": "AS",
     "name": "小田原支店",
     "address": "神奈川県小田原市栄町1-14-52",
     "source": "https://www.msi-agency.jp/ag_search/",
-    "verification": "要再照合"
+    "verification": "ユーザー提供・公式未照合",
+    "type": "営業拠点"
+  },
+  {
+    "company": "AS",
+    "name": "静岡支店",
+    "address": "静岡県静岡市葵区呉服町1-2",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "御殿場支店",
+    "address": "静岡県御殿場市新橋1589-6",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "静岡東部支店",
+    "address": "静岡県沼津市大手町3-5-15",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "藤枝支店",
+    "address": "静岡県藤枝市前島1-3-16",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "浜松支店",
+    "address": "静岡県浜松市中央区田町330-5",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "掛川支店",
+    "address": "静岡県掛川市塩町7-3",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "金沢支店",
+    "address": "石川県金沢市西念1丁目1-8",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "富山支店",
+    "address": "富山県富山市総曲輪1-7-15",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "魚津支店",
+    "address": "富山県魚津市北鬼江1丁目5-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "福井支店",
+    "address": "福井県福井市中央1丁目3番5号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "敦賀支店",
+    "address": "福井県敦賀市中央町2丁目11-34",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "小松支店",
+    "address": "石川県小松市龍助町36番地",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "名古屋支店",
+    "address": "愛知県名古屋市中区錦1丁目3番18号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "知多支店",
+    "address": "愛知県東海市大田町下浜田1037",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "豊田支店",
+    "address": "愛知県豊田市山之手4-46",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "刈谷支店",
+    "address": "愛知県刈谷市若松町1-5-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "四日市支店",
+    "address": "三重県四日市市鵜の森2-9-3",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "津支店",
+    "address": "三重県津市栄町1-840",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "伊勢支店",
+    "address": "三重県伊勢市岩淵2-5-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "岐阜支店",
+    "address": "岐阜県岐阜市六条南2-8-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "多治見支店",
+    "address": "岐阜県多治見市本町3-101-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "大阪第一支店",
+    "address": "大阪府大阪市中央区北浜4-3-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "大阪第二支店",
+    "address": "大阪府大阪市中央区北浜4-3-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "堺支店",
+    "address": "大阪府堺市堺区市之町東6-2-9",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "奈良支店",
+    "address": "奈良県奈良市大宮町3-4-29",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "和歌山支店",
+    "address": "和歌山県和歌山市三木町台所町7",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "紀南支店",
+    "address": "和歌山県田辺市稲成町336-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "滋賀支店",
+    "address": "滋賀県大津市梅林1-3-10",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "湖西支店",
+    "address": "滋賀県高島市新旭町北畑1丁目4番6号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "京都支店",
+    "address": "京都府京都市下京区綾小路烏丸東入竹屋之町266",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "神戸支店",
+    "address": "兵庫県神戸市中央区栄町通1丁目1番18号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "三木支店",
+    "address": "兵庫県三木市福井2138-20",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "豊岡支店",
+    "address": "兵庫県豊岡市正法寺46番地の1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "加古川支店",
+    "address": "兵庫県加古川市尾上町養田421-16",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "広島支店",
+    "address": "広島県広島市中区西十日市町9番9号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "福山支店",
+    "address": "広島県福山市草戸町3丁目6番10号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "尾道支店",
+    "address": "広島県尾道市土堂1丁目10番13号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "岡山支店",
+    "address": "岡山県岡山市北区幸町8-22",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "倉敷支店",
+    "address": "岡山県倉敷市阿知3-9-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "津山支店",
+    "address": "岡山県津山市小田中274-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "鳥取支店",
+    "address": "鳥取県鳥取市扇町3番地",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "倉吉支店",
+    "address": "鳥取県倉吉市海田西町2-106",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "松江支店",
+    "address": "島根県松江市朝日町589-2",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "下関支店",
+    "address": "山口県下関市岬之町12-26",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "山口支店",
+    "address": "山口県山口市小郡高砂町2-10",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "岩国支店",
+    "address": "山口県岩国市麻里布町5丁目1-26",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "高松支店",
+    "address": "香川県高松市古新町2-3",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "徳島支店",
+    "address": "徳島県徳島市中洲町2-6",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "阿南支店",
+    "address": "徳島県阿南市上中町南島751-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "松山支店",
+    "address": "愛媛県松山市南江戸3丁目2-30",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "新居浜支店",
+    "address": "愛媛県新居浜市北新町9-11",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "宇和島支店",
+    "address": "愛媛県宇和島市恵美須町1-6-10",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "高知支店",
+    "address": "高知県高知市知寄町2丁目1番37号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "吉野川支店",
+    "address": "徳島県吉野川市鴨島町鴨島750番地",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "福岡支店",
+    "address": "福岡県福岡市中央区赤坂1丁目16番14号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "北九州支店",
+    "address": "福岡県北九州市小倉北区堺町1丁目9-10",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "大牟田支店",
+    "address": "福岡県大牟田市不知火町1-3-4",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "佐賀支店",
+    "address": "佐賀県佐賀市駅前中央1-9-38",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "唐津支店",
+    "address": "佐賀県唐津市鏡4522-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "長崎支店",
+    "address": "長崎県長崎市幸町7番1号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "佐世保支店",
+    "address": "長崎県佐世保市戸尾町3-5",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "諫早支店",
+    "address": "長崎県諫早市永昌東町19-28",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "大分支店",
+    "address": "大分県大分市寿町11番22号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "佐伯支店",
+    "address": "大分県佐伯市中村東町9番8号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "中津支店",
+    "address": "大分県中津市豊田町9番地8",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "熊本支店",
+    "address": "熊本県熊本市中央区新屋敷1-5-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "八代支店",
+    "address": "熊本県八代市旭中央通8-12",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "天草支店",
+    "address": "熊本県天草市太田町8-7",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "宮崎支店",
+    "address": "宮崎県宮崎市高千穂通1-4-8",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "日南支店",
+    "address": "宮崎県日南市上平野町2丁目4番18号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "都城支店",
+    "address": "宮崎県都城市平江町1-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "鹿児島支店",
+    "address": "鹿児島県鹿児島市上之園町25-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "南薩支店",
+    "address": "鹿児島県枕崎市住吉町1番地",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "鹿屋支店",
+    "address": "鹿児島県鹿屋市新川町600",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "沖縄支店",
+    "address": "沖縄県中頭郡中城村字南上原1068",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
   },
   {
     "company": "ADIS",
