@@ -1,0 +1,597 @@
+{
+  "北海道札幌市中央区北3条西2丁目6": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "北海道札幌市中央区北三条西二丁目"
+  },
+  "北海道千歳市千代田町6丁目20番地第12": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "北海道千歳市千代田町六丁目"
+  },
+  "北海道旭川市二条通9丁目228-2": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "北海道旭川市二条通九丁目"
+  },
+  "北海道二海郡八雲町東雲町115-6": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "北海道二海郡八雲町東雲町"
+  },
+  "北海道釧路市黒金町7-4-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "北海道釧路市黒金町七丁目"
+  },
+  "北海道帯広市大通南9-4": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "北海道帯広市大通南九丁目"
+  },
+  "宮城県大崎市古川幸町1-6-12": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "宮城県大崎市古川幸町一丁目"
+  },
+  "青森県青森市橋本2丁目19-3": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "青森県青森市橋本二丁目"
+  },
+  "青森県弘前市大字大清水4丁目9-3": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "青森県弘前市大字大清水四丁目"
+  },
+  "青森県八戸市柏崎1丁目11-18": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "青森県八戸市柏崎一丁目"
+  },
+  "青森県むつ市金谷1-9-25": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "青森県むつ市金谷一丁目"
+  },
+  "岩手県盛岡市大通3-3-10": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "岩手県盛岡市大通三丁目"
+  },
+  "岩手県北上市大通り2-3-13": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "岩手県北上市大通り二丁目"
+  },
+  "岩手県大船渡市赤崎町字諏訪前37-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "岩手県大船渡市赤崎町字諏訪前"
+  },
+  "秋田県秋田市山王2-1-43": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "秋田県秋田市山王二丁目"
+  },
+  "山形県山形市旅篭町3-2-10": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "山形県山形市旅篭町三丁目"
+  },
+  "山形県酒田市大宮町3-1-6": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "山形県酒田市大宮町三丁目"
+  },
+  "山形県米沢市金池2-2-8": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "山形県米沢市金池二丁目"
+  },
+  "福島県南相馬市原町区東町1-85": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "福島県南相馬市原町区東町一丁目"
+  },
+  "群馬県高崎市問屋町3-5-3": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "群馬県高崎市問屋町三丁目"
+  },
+  "新潟県新潟市中央区上所上1-1-25": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "新潟県新潟市中央区上所上一丁目"
+  },
+  "新潟県妙高市栗原4丁目7番76号": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "新潟県妙高市栗原四丁目"
+  },
+  "山梨県甲府市相生2-3-16": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "山梨県甲府市相生二丁目"
+  },
+  "茨城県水戸市南町2-6-18": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "茨城県水戸市南町二丁目"
+  },
+  "千葉県千葉市中央区中央4-7-4": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "千葉県千葉市中央区中央四丁目"
+  },
+  "千葉県茂原市千代田町2丁目6-6": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "千葉県茂原市千代田町二丁目"
+  },
+  "千葉県木更津市東中央3-6-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "千葉県木更津市東中央三丁目"
+  },
+  "埼玉県さいたま市大宮区東町2-20": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "埼玉県さいたま市大宮区東町二丁目"
+  },
+  "東京都千代田区神田錦町3-11-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "東京都千代田区神田錦町三丁目"
+  },
+  "東京都立川市曙町2-35-2": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "東京都立川市曙町二丁目"
+  },
+  "東京都練馬区石神井町3-25-8": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "東京都練馬区石神井町三丁目"
+  },
+  "神奈川県横須賀市大滝町2-16": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "神奈川県横須賀市大滝町二丁目"
+  },
+  "神奈川県小田原市栄町1-14-52": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "神奈川県小田原市栄町一丁目"
+  },
+  "静岡県静岡市葵区呉服町1-2": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "静岡県静岡市葵区呉服町一丁目"
+  },
+  "静岡県沼津市大手町3-5-15": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "静岡県沼津市大手町三丁目"
+  },
+  "静岡県藤枝市前島1-3-16": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "静岡県藤枝市前島一丁目"
+  },
+  "石川県金沢市西念1丁目1-8": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "石川県金沢市西念一丁目"
+  },
+  "富山県富山市総曲輪1-7-15": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "富山県富山市総曲輪一丁目"
+  },
+  "富山県魚津市北鬼江1丁目5-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "富山県魚津市北鬼江一丁目"
+  },
+  "福井県福井市中央1丁目3番5号": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "福井県福井市中央一丁目"
+  },
+  "福井県敦賀市中央町2丁目11-34": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "福井県敦賀市中央町二丁目"
+  },
+  "愛知県名古屋市中区錦1丁目3番18号": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "愛知県名古屋市中区錦一丁目"
+  },
+  "愛知県豊田市山之手4-46": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "愛知県豊田市山之手四丁目"
+  },
+  "愛知県刈谷市若松町1-5-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "愛知県刈谷市若松町一丁目"
+  },
+  "三重県四日市市鵜の森2-9-3": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "三重県四日市市鵜の森二丁目"
+  },
+  "三重県津市栄町1-840": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "三重県津市栄町一丁目"
+  },
+  "三重県伊勢市岩淵2-5-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "三重県伊勢市岩渕二丁目"
+  },
+  "岐阜県岐阜市六条南2-8-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "岐阜県岐阜市六条南二丁目"
+  },
+  "岐阜県多治見市本町3-101-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "岐阜県多治見市本町三丁目"
+  },
+  "大阪府大阪市中央区北浜4-3-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "大阪府大阪市中央区北浜四丁目"
+  },
+  "大阪府堺市堺区市之町東6-2-9": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "大阪府堺市堺区市之町東六丁"
+  },
+  "奈良県奈良市大宮町3-4-29": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "奈良県奈良市大宮町三丁目"
+  },
+  "滋賀県大津市梅林1-3-10": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "滋賀県大津市梅林一丁目"
+  },
+  "滋賀県高島市新旭町北畑1丁目4番6号": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "滋賀県高島市新旭町北畑一丁目"
+  },
+  "京都府京都市下京区綾小路烏丸東入竹屋之町266": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "京都府京都市下京区竹屋之町"
+  },
+  "兵庫県神戸市中央区栄町通1丁目1番18号": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "兵庫県神戸市中央区栄町通一丁目"
+  },
+  "広島県福山市草戸町3丁目6番10号": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "広島県福山市草戸町三丁目"
+  },
+  "広島県尾道市土堂1丁目10番13号": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "広島県尾道市土堂一丁目"
+  },
+  "岡山県倉敷市阿知3-9-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "岡山県倉敷市阿知三丁目"
+  },
+  "鳥取県倉吉市海田西町2-106": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "鳥取県倉吉市海田西町二丁目"
+  },
+  "山口県岩国市麻里布町5丁目1-26": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "山口県岩国市麻里布町五丁目"
+  },
+  "徳島県徳島市中洲町2-6": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "徳島県徳島市中洲町二丁目"
+  },
+  "愛媛県松山市南江戸3丁目2-30": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "愛媛県松山市南江戸三丁目"
+  },
+  "愛媛県宇和島市恵美須町1-6-10": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "愛媛県宇和島市恵美須町一丁目"
+  },
+  "高知県高知市知寄町2丁目1番37号": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "高知県高知市知寄町二丁目"
+  },
+  "福岡県福岡市中央区赤坂1丁目16番14号": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "福岡県福岡市中央区赤坂一丁目"
+  },
+  "福岡県北九州市小倉北区堺町1丁目9-10": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "福岡県北九州市小倉北区堺町一丁目"
+  },
+  "福岡県大牟田市不知火町1-3-4": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "福岡県大牟田市不知火町一丁目"
+  },
+  "佐賀県佐賀市駅前中央1-9-38": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "佐賀県佐賀市駅前中央一丁目"
+  },
+  "熊本県熊本市中央区新屋敷1-5-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "熊本県熊本市中央区新屋敷一丁目"
+  },
+  "宮崎県宮崎市高千穂通1-4-8": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "宮崎県宮崎市高千穂通一丁目"
+  },
+  "宮崎県日南市上平野町2丁目4番18号": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "宮崎県日南市上平野町二丁目"
+  },
+  "沖縄県中頭郡中城村字南上原1068": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "沖縄県中頭郡中城村字南上原"
+  },
+  "北海道札幌市豊平区美園8条5-4-5": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "北海道札幌市豊平区美園八条五丁目"
+  },
+  "北海道旭川市五条通9-1703": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "北海道旭川市五条通九丁目"
+  },
+  "北海道帯広市大通南3丁目15番1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "北海道帯広市大通南三丁目"
+  },
+  "青森県八戸市大字廿三日町10": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "青森県八戸市大字廿三日町"
+  },
+  "岩手県盛岡市津志田西2-3-20": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "岩手県盛岡市津志田西二丁目"
+  },
+  "宮城県仙台市青葉区花京院1-1-10": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "宮城県仙台市青葉区花京院一丁目"
+  },
+  "宮城県石巻市向陽町1-1-23": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "宮城県石巻市向陽町一丁目"
+  },
+  "茨城県水戸市城南3-10-17": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "茨城県水戸市城南三丁目"
+  },
+  "茨城県日立市幸町1-22-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "茨城県日立市幸町一丁目"
+  },
+  "栃木県宇都宮市一条3-1-19": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "栃木県宇都宮市一条三丁目"
+  },
+  "栃木県小山市城東2-11-25": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "栃木県小山市城東二丁目"
+  },
+  "群馬県前橋市大友町1-6-3": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "群馬県前橋市大友町一丁目"
+  },
+  "埼玉県さいたま市中央区上落合1-12-16": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "埼玉県さいたま市中央区上落合一丁目"
+  },
+  "埼玉県桶川市若宮2-27-5": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "埼玉県桶川市若宮二丁目"
+  },
+  "埼玉県川越市旭町1-23-16": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "埼玉県川越市旭町一丁目"
+  },
+  "千葉県千葉市中央区登戸1-21-8": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "千葉県千葉市中央区登戸一丁目"
+  },
+  "千葉県茂原市高師町1-9-6": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "千葉県茂原市高師町一丁目"
+  },
+  "千葉県流山市加1丁目1570": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "千葉県流山市加一丁目"
+  },
+  "東京都新宿区四谷1-19-2": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "東京都新宿区四谷一丁目"
+  },
+  "東京都台東区雷門2-4-8": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "東京都台東区雷門二丁目"
+  },
+  "東京都立川市錦町3-1-13": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "東京都立川市錦町三丁目"
+  },
+  "東京都町田市旭町1-19-16": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "東京都町田市旭町一丁目"
+  },
+  "神奈川県横浜市中区本町5-48": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "神奈川県横浜市中区本町五丁目"
+  },
+  "神奈川県横須賀市米が浜通1-5-5": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "神奈川県横須賀市米が浜通一丁目"
+  },
+  "新潟県新潟市中央区上大川前通7-1230": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "新潟県新潟市中央区上大川前通七番町"
+  },
+  "富山県富山市桜町1-1-36": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "富山県富山市桜町一丁目"
+  },
+  "長野県長野市中御所岡田53-7": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "長野県長野市大字中御所"
+  },
+  "長野県松本市平田東1-2-28": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "長野県松本市平田東一丁目"
+  },
+  "山梨県甲府市丸の内3-20-7": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "山梨県甲府市丸の内三丁目"
+  },
+  "静岡県静岡市駿河区登呂6-2-29": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "静岡県静岡市駿河区登呂六丁目"
+  },
+  "愛知県名古屋市中村区平池町4-60-12": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "愛知県名古屋市中村区平池町四丁目"
+  },
+  "愛知県岡崎市明大寺本町1-34": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "愛知県岡崎市明大寺本町一丁目"
+  },
+  "岐阜県岐阜市金町5-24": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "岐阜県岐阜市金町五丁目"
+  },
+  "三重県津市栄町2-380": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "三重県津市栄町二丁目"
+  },
+  "大阪府大阪市阿倍野区旭町1-1-17": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "大阪府大阪市阿倍野区旭町一丁目"
+  },
+  "兵庫県姫路市南畝町2-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "兵庫県姫路市南畝町二丁目"
+  },
+  "奈良県奈良市西大寺東町2-1-63": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "奈良県奈良市西大寺東町二丁目"
+  },
+  "広島県広島市中区国泰寺町1-8-13": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "広島県広島市中区国泰寺町一丁目"
+  },
+  "広島県福山市野上町1-4-2": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "広島県福山市野上町一丁目"
+  },
+  "福岡県福岡市中央区大名2-6-36": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "福岡県福岡市中央区大名二丁目"
+  },
+  "福岡県北九州市小倉北区浅野2-11-15": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "福岡県北九州市小倉北区浅野二丁目"
+  },
+  "熊本県山鹿市鹿校通2-2-4": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "熊本県山鹿市鹿校通二丁目"
+  },
+  "大分県大分市都町1-3-22": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "大分県大分市都町一丁目"
+  },
+  "沖縄県那覇市楚辺2-1-20": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "沖縄県那覇市楚辺二丁目"
+  },
+  "東京都渋谷区恵比寿1-19-15": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "東京都渋谷区恵比寿一丁目"
+  },
+  "東京都千代田区神田司町2-1": {
+    "source": "Geolonia / ABR",
+    "precision": "町丁目代表点",
+    "matched": "東京都千代田区神田司町二丁目"
+  }
+}
