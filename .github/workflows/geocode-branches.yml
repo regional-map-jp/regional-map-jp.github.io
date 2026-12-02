@@ -33,7 +33,11 @@ jobs:
           for(const addr of new Set(rows.map(x=>x.address))){
             if(coords[addr]) continue;
             try {
-              const x=await normalize(addr,{level:3});
+              let x=await normalize(addr,{level:3});
+              if(x.level<3 || !x.point?.lat) {
+                const simplified=addr.replace(/字/g,'').replace(/[0-9０-９].*$/,'');
+                x=await normalize(simplified,{level:3});
+              }
               const p=x.point;
               if(x.level>=3 && p?.level>=3 && addr.startsWith(x.pref) && valid(p.lat,p.lng)){
                 coords[addr]=[Number(p.lat),Number(p.lng)];
