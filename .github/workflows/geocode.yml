@@ -12,6 +12,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: ABR batch geocoding
+        continue-on-error: true
+        run: |
+          npm install -g @digital-go-jp/abr-geocoder@2.3.1
+          abrg download --silent
+          python - <<'PY'
+          import json
+          with open('/tmp/addresses.txt','w') as f:
+              f.write('\n'.join(sorted({x['address'] for x in json.load(open('branches.json'))}))+'\n')
+          PY
+          abrg /tmp/addresses.txt /tmp/abr.json -f json --silent
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('coordinates.json')
+          coords=json.loads(p.read_text()) if p.exists() else {}
+          rows=json.load(open('/tmp/abr.json'))
+          addresses=set(open('/tmp/addresses.txt').read().splitlines())
+          for x in rows:
+              addr=x.get('input')
+              lat=x.get('lat')
+              lon=x.get('lon')
+              level=str(x.get('coordinate_level','')).lower()
+              if addr in addresses and isinstance(lat,(int,float)) and isinstance(lon,(int,float)) and 24<=lat<=46 and 122<=lon<=154 and level in ('residential_detail','parcel','8'):
+                  coords[addr]=[lat,lon]
+          p.write_text(json.dumps(coords,ensure_ascii=False,indent=2))
+          print('ABR accepted',len(coords))
+          PY
       - name: Resolve addresses
         run: |
           python - <<'PY'
