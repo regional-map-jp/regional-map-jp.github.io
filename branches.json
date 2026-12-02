@@ -337,9 +337,485 @@
   },
   {
     "company": "ADIS",
+    "name": "札幌支店",
+    "address": "北海道札幌市豊平区美園8条5-4-5",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "旭川支店",
+    "address": "北海道旭川市五条通9-1703",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "帯広支店",
+    "address": "北海道帯広市大通南3丁目15番1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "八戸支店",
+    "address": "青森県八戸市大字廿三日町10",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "盛岡支店",
+    "address": "岩手県盛岡市津志田西2-3-20",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "仙台支店",
+    "address": "宮城県仙台市青葉区花京院1-1-10",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "仙南オフィス",
+    "address": "宮城県柴田郡大河原町大谷字町向126-4",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "石巻支店",
+    "address": "宮城県石巻市向陽町1-1-23",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "佐沼支店",
+    "address": "宮城県登米市迫町佐沼字中江5-8-17",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "水戸支店",
+    "address": "茨城県水戸市城南3-10-17",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "日立支店",
+    "address": "茨城県日立市幸町1-22-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "つくば支店",
+    "address": "茨城県つくば市東新井15-4",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "下館支店",
+    "address": "茨城県筑西市西谷貝326-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "宇都宮支店",
+    "address": "栃木県宇都宮市一条3-1-19",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
     "name": "小山支店",
-    "address": "栃木県小山市城東2-11-25 東京ドロウイング小山ビル2F",
-    "source": "https://www.adis.co.jp/shop/",
-    "verification": "要再照合"
+    "address": "栃木県小山市城東2-11-25",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "前橋支店",
+    "address": "群馬県前橋市大友町1-6-3",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "桐生支店",
+    "address": "群馬県桐生市稲荷町3-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "さいたま支店",
+    "address": "埼玉県さいたま市中央区上落合1-12-16",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "上尾支店",
+    "address": "埼玉県桶川市若宮2-27-5",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "埼玉西支店",
+    "address": "埼玉県川越市旭町1-23-16",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "千葉支店",
+    "address": "千葉県千葉市中央区登戸1-21-8",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "館山支店",
+    "address": "千葉県館山市正木626-3",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "千葉南支店",
+    "address": "千葉県茂原市高師町1-9-6",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "千葉北支店",
+    "address": "千葉県流山市加1丁目1570",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "東京支店",
+    "address": "東京都新宿区四谷1-19-2",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "東京東支店",
+    "address": "東京都台東区雷門2-4-8",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "立川支店",
+    "address": "東京都立川市錦町3-1-13",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "町田支店",
+    "address": "東京都町田市旭町1-19-16",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "横浜支店",
+    "address": "神奈川県横浜市中区本町5-48",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "湘南支店",
+    "address": "神奈川県藤沢市南藤沢5-9",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "横須賀支店",
+    "address": "神奈川県横須賀市米が浜通1-5-5",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "新潟支店",
+    "address": "新潟県新潟市中央区上大川前通7-1230",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "富山支店",
+    "address": "富山県富山市桜町1-1-36",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "長野支店",
+    "address": "長野県長野市中御所岡田53-7",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "佐久小諸オフィス",
+    "address": "長野県佐久市佐久平駅北2-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "松本支店",
+    "address": "長野県松本市平田東1-2-28",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "山梨支店",
+    "address": "山梨県甲府市丸の内3-20-7",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "静岡支店",
+    "address": "静岡県静岡市駿河区登呂6-2-29",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "島田支店",
+    "address": "静岡県島田市大川町10-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "沼津支店",
+    "address": "静岡県沼津市高沢町6-5",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "浜松支店",
+    "address": "静岡県浜松市中央区下池川町15-3",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "名古屋支店",
+    "address": "愛知県名古屋市中村区平池町4-60-12",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "豊橋支店",
+    "address": "愛知県豊橋市大手町92",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "岡崎オフィス",
+    "address": "愛知県岡崎市明大寺本町1-34",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "岐阜支店",
+    "address": "岐阜県岐阜市金町5-24",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "三重支店",
+    "address": "三重県津市栄町2-380",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "大阪支店",
+    "address": "大阪府大阪市阿倍野区旭町1-1-17",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "大阪中央オフィス",
+    "address": "大阪府大阪市阿倍野区旭町1-1-17",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "南大阪支店",
+    "address": "大阪府和泉市室堂町1723",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "西宮支店",
+    "address": "兵庫県西宮市和上町1-16",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "姫路支店",
+    "address": "兵庫県姫路市南畝町2-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "奈良支店",
+    "address": "奈良県奈良市西大寺東町2-1-63",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "広島支店",
+    "address": "広島県広島市中区国泰寺町1-8-13",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "三次オフィス",
+    "address": "広島県三次市南畑敷町342-2",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "福山支店",
+    "address": "広島県福山市野上町1-4-2",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "山口支店",
+    "address": "山口県防府市寿町2-11",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "福岡支店",
+    "address": "福岡県福岡市中央区大名2-6-36",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "北九州中央支店",
+    "address": "福岡県北九州市小倉北区浅野2-11-15",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "長崎支店",
+    "address": "長崎県長崎市伊勢町4番11号",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "熊本支店",
+    "address": "熊本県熊本市中央区紺屋今町9-6",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "熊本北支店",
+    "address": "熊本県山鹿市鹿校通2-2-4",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "大分支店",
+    "address": "大分県大分市都町1-3-22",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "鹿児島支店",
+    "address": "鹿児島県鹿児島市東千石町1-1",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "鹿児島北オフィス",
+    "address": "鹿児島県薩摩川内市御陵下町7-67",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "沖縄支店",
+    "address": "沖縄県那覇市楚辺2-1-20",
+    "type": "営業拠点",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "サポートセンター",
+    "address": "神奈川県川崎市幸区堀川町580",
+    "type": "センター",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "東京センター",
+    "address": "東京都渋谷区恵比寿1-19-15",
+    "type": "センター",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "お客さまセンター",
+    "address": "神奈川県川崎市幸区堀川町580",
+    "type": "センター",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "カスタマーセンター",
+    "address": "神奈川県川崎市幸区堀川町580",
+    "type": "センター",
+    "verification": "ユーザー提供・公式未照合"
   }
 ]
