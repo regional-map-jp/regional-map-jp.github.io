@@ -1,0 +1,345 @@
+[
+  {
+    "company": "AS",
+    "name": "札幌第一支店",
+    "address": "北海道札幌市中央区北3条西2丁目6",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "札幌第二支店",
+    "address": "北海道札幌市中央区北3条西2丁目6",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "千歳支店",
+    "address": "北海道千歳市千代田町6丁目20",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "旭川支店",
+    "address": "北海道旭川市二条通9丁目228-2",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "北見支店",
+    "address": "北海道北見市とん田東町397",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "函館支店",
+    "address": "北海道函館市若松町14-10",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "八雲支店",
+    "address": "北海道二海郡八雲町東雲町115-6",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "釧路支店",
+    "address": "北海道釧路市黒金町7-4-1",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "帯広支店",
+    "address": "北海道帯広市大通南9-4",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "仙台支店",
+    "address": "宮城県仙台市青葉区一番町2-5-27",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "石巻支店",
+    "address": "宮城県石巻市穀町6-17",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "古川支店",
+    "address": "宮城県大崎市古川幸町1-6-12",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "青森支店",
+    "address": "青森県青森市橋本2丁目19-3",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "弘前支店",
+    "address": "青森県弘前市大字大清水4丁目9-3",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "八戸支店",
+    "address": "青森県八戸市柏崎1丁目11-18",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "むつ支店",
+    "address": "青森県むつ市金谷1-9-25",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "盛岡支店",
+    "address": "岩手県盛岡市大通3-3-10",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "北上支店",
+    "address": "岩手県北上市大通り2-3-13",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "大船渡支店",
+    "address": "岩手県大船渡市赤崎町字諏訪前37-1",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "久慈支店",
+    "address": "岩手県久慈市長内町23-40-11",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "秋田支店",
+    "address": "秋田県秋田市山王2-1-43",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "山形支店",
+    "address": "山形県山形市旅篭町3-2-10",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "庄内酒田支店",
+    "address": "山形県酒田市大宮町3-1-6",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "米沢支店",
+    "address": "山形県米沢市金池2-2-8",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "郡山支店",
+    "address": "福島県郡山市堤下町11-6",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "いわき支店",
+    "address": "福島県いわき市平上荒川字長尾74-8",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "相双支店",
+    "address": "福島県南相馬市原町区東町1-85",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "高崎支店",
+    "address": "群馬県高崎市問屋町3-5-3",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "新潟支店",
+    "address": "新潟県新潟市中央区上所上1-1-25",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "上越支店",
+    "address": "新潟県妙高市栗原4丁目7番76号",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "下越支店",
+    "address": "新潟県新発田市三日市474",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "佐渡支店",
+    "address": "新潟県佐渡市河原田諏訪町80-4",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "甲府支店",
+    "address": "山梨県甲府市相生2-3-16",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "長野支店",
+    "address": "長野県長野市北尾張部710-1",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "宇都宮支店",
+    "address": "栃木県宇都宮市泉町6-20",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "那須塩原支店",
+    "address": "栃木県那須塩原市西大和1-8",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "水戸支店",
+    "address": "茨城県水戸市南町2-6-18",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "結城支店",
+    "address": "茨城県結城市結城7029-1",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "千葉支店",
+    "address": "千葉県千葉市中央区中央4-7-4",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "茂原支店",
+    "address": "千葉県茂原市千代田町2丁目6-6",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "木更津支店",
+    "address": "千葉県木更津市東中央3-6-1",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "埼玉支店",
+    "address": "埼玉県さいたま市大宮区東町2-20",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "千代田支店",
+    "address": "東京都千代田区神田錦町3-11-1",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "立川支店",
+    "address": "東京都立川市曙町2-35-2",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "練馬支店",
+    "address": "東京都練馬区石神井町3-25-8",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "横浜支店",
+    "address": "神奈川県横浜市神奈川区栄町7-1",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "横須賀支店",
+    "address": "神奈川県横須賀市大滝町2-16",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "AS",
+    "name": "小田原支店",
+    "address": "神奈川県小田原市栄町1-14-52",
+    "source": "https://www.msi-agency.jp/ag_search/",
+    "verification": "要再照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "小山支店",
+    "address": "栃木県小山市城東2-11-25 東京ドロウイング小山ビル2F",
+    "source": "https://www.adis.co.jp/shop/",
+    "verification": "要再照合"
+  }
+]
