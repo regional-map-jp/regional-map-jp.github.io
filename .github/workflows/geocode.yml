@@ -81,6 +81,29 @@ jobs:
           pathlib.Path('geocode-unresolved.json').write_text(json.dumps(unresolved,ensure_ascii=False,indent=2))
           print('Resolved',len(coords),'unique addresses')
           PY
+      - name: Supplement with Geolonia address dataset
+        continue-on-error: true
+        run: |
+          npm install --no-save @geolonia/normalize-japanese-addresses
+          node --input-type=module <<'JS'
+          import { normalize } from '@geolonia/normalize-japanese-addresses';
+          import fs from 'node:fs';
+          const coords=JSON.parse(fs.readFileSync('coordinates.json','utf8'));
+          const addresses=[...new Set(JSON.parse(fs.readFileSync('branches.json','utf8')).map(x=>x.address))];
+          const diagnostics=[];
+          for(const addr of addresses){
+            if(coords[addr]) continue;
+            try {
+              const r=await normalize(addr,{level:8});
+              const lat=Number(r.point?.lat ?? r.lat), lon=Number(r.point?.lng ?? r.lng);
+              const level=Number(r.point?.level ?? r.level);
+              if(level>=8 && Number.isFinite(lat) && Number.isFinite(lon) && lat>=24 && lat<=46 && lon>=122 && lon<=154 && !String(r.addr??'').trim()) coords[addr]=[lat,lon];
+              else diagnostics.push({address:addr,result:r});
+            } catch(e){diagnostics.push({address:addr,error:String(e)});}
+            fs.writeFileSync('coordinates.json',JSON.stringify(coords,null,2));
+          }
+          fs.writeFileSync('geolonia-diagnostics.json',JSON.stringify(diagnostics,null,2));
+          JS
       - name: Save diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -89,6 +112,7 @@ jobs:
           path: |
             abr-diagnostics.log
             geocode-unresolved.json
+            geolonia-diagnostics.json
       - name: Save reference coordinates
         run: |
           git config user.name github-actions
