@@ -1390,5 +1390,22 @@
     "address": "神奈川県川崎市幸区堀川町580",
     "type": "センター",
     "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "AS",
+    "name": "AS本社",
+    "address": "東京都千代田区神田司町2-1",
+    "postal": "101-0048",
+    "type": "本社",
+    "verification": "ユーザー提供・公式未照合"
+  },
+  {
+    "company": "ADIS",
+    "name": "ADIS本社",
+    "address": "東京都渋谷区恵比寿1-19-15",
+    "building": "ウノサワ東急ビル1F",
+    "postal": "150-0013",
+    "type": "本社",
+    "verification": "ユーザー提供・公式未照合"
   }
 ]
