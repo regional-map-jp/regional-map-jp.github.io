@@ -1,0 +1,38 @@
+name: Precompute branch coordinates
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/geocode.yml'
+      - 'branches.json'
+permissions:
+  contents: write
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve addresses
+        run: |
+          python - <<'PY'
+          import json, urllib.request, urllib.parse, time, pathlib
+          f=pathlib.Path('coordinates.json')
+          coords=json.loads(f.read_text()) if f.exists() else {}
+          for addr in sorted({x['address'] for x in json.load(open('branches.json'))}):
+              if addr in coords: continue
+              try:
+                  url='https://msearch.gsi.go.jp/address-search/AddressSearch?q='+urllib.parse.quote(addr)
+                  with urllib.request.urlopen(url,timeout=12) as r: a=json.load(r)
+                  if a and a[0]['properties']['title'] in addr:
+                      coords[addr]=a[0]['geometry']['coordinates'][::-1]
+              except Exception as e: print(addr,str(e))
+              time.sleep(0.5)
+          f.write_text(json.dumps(coords,ensure_ascii=False,indent=2))
+          print('Resolved',len(coords),'unique addresses')
+          PY
+      - name: Save reference coordinates
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add coordinates.json
+          git diff --cached --quiet || (git commit -m "Save reference coordinates" && git push)
