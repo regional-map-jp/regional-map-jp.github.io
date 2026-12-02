@@ -1,10 +1,15 @@
 name: Precompute branch coordinates
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
   push:
     paths:
       - '.github/workflows/geocode.yml'
       - 'branches.json'
+concurrency:
+  group: branch-geocode
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -16,8 +21,11 @@ jobs:
         with:
           node-version: '22'
       - name: ABR batch geocoding
+        id: abr
         continue-on-error: true
         run: |
+          set -o pipefail
+          exec > >(tee abr-diagnostics.log) 2>&1
           npm install -g @digital-go-jp/abr-geocoder@2.3.1
           abrg download --silent
           python - <<'PY'
@@ -53,6 +61,7 @@ jobs:
               s=re.sub(r'〒?\d{3}-\d{4}\s*','',s)
               s=re.sub(r'(\d+)(丁目|番地|番|号)',r'\1-',s)
               return re.sub(r'[\s‐−ー-]+','-',s).strip('-')
+          unresolved=[]
           for addr in sorted({x['address'] for x in json.load(open('branches.json'))}):
               if addr in coords: continue
               try:
@@ -65,15 +74,24 @@ jobs:
                       if len(t)>=8 and re.search(r'\d',t) and (n==t or n.startswith(t+'-') or n.startswith(t+'(')):
                           coords[addr]=candidate['geometry']['coordinates'][::-1]
                           break
-                  if addr not in coords: print('Unresolved',addr,[x['properties']['title'] for x in a[:3]])
-              except Exception as e: print(addr,str(e))
+                  if addr not in coords: unresolved.append({'address':addr,'candidates':[x['properties']['title'] for x in a[:5]]})
+              except Exception as e: unresolved.append({'address':addr,'error':str(e)})
               time.sleep(0.5)
           f.write_text(json.dumps(coords,ensure_ascii=False,indent=2))
+          pathlib.Path('geocode-unresolved.json').write_text(json.dumps(unresolved,ensure_ascii=False,indent=2))
           print('Resolved',len(coords),'unique addresses')
           PY
+      - name: Save diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geocode-diagnostics
+          path: |
+            abr-diagnostics.log
+            geocode-unresolved.json
       - name: Save reference coordinates
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add coordinates.json
+          git add coordinates.json geocode-unresolved.json
           git diff --cached --quiet || (git commit -m "Save reference coordinates" && git push)
