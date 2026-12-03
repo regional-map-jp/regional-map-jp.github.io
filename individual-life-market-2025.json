@@ -1,0 +1,390 @@
+{
+  "fiscalYear": 2025,
+  "source": "https://www.seiho.or.jp/data/statistics/trend/pdf/all_2026.pdf",
+  "national": {
+    "code": 0,
+    "name": "全国",
+    "newContracts10k": 1256,
+    "heldContracts10k": 19581,
+    "households10k": 5913,
+    "newPer1000": 210
+  },
+  "prefectures": [
+    {
+      "code": 1,
+      "name": "北海道",
+      "newContracts10k": 51,
+      "heldContracts10k": 799,
+      "households10k": 275,
+      "newPer1000": 180
+    },
+    {
+      "code": 2,
+      "name": "青森県",
+      "newContracts10k": 11,
+      "heldContracts10k": 189,
+      "households10k": 58,
+      "newPer1000": 190
+    },
+    {
+      "code": 3,
+      "name": "岩手県",
+      "newContracts10k": 10,
+      "heldContracts10k": 173,
+      "households10k": 52,
+      "newPer1000": 200
+    },
+    {
+      "code": 4,
+      "name": "宮城県",
+      "newContracts10k": 24,
+      "heldContracts10k": 376,
+      "households10k": 103,
+      "newPer1000": 240
+    },
+    {
+      "code": 5,
+      "name": "秋田県",
+      "newContracts10k": 8,
+      "heldContracts10k": 140,
+      "households10k": 41,
+      "newPer1000": 210
+    },
+    {
+      "code": 6,
+      "name": "山形県",
+      "newContracts10k": 11,
+      "heldContracts10k": 190,
+      "households10k": 41,
+      "newPer1000": 280
+    },
+    {
+      "code": 7,
+      "name": "福島県",
+      "newContracts10k": 17,
+      "heldContracts10k": 284,
+      "households10k": 78,
+      "newPer1000": 220
+    },
+    {
+      "code": 8,
+      "name": "茨城県",
+      "newContracts10k": 23,
+      "heldContracts10k": 386,
+      "households10k": 126,
+      "newPer1000": 180
+    },
+    {
+      "code": 9,
+      "name": "栃木県",
+      "newContracts10k": 19,
+      "heldContracts10k": 316,
+      "households10k": 84,
+      "newPer1000": 220
+    },
+    {
+      "code": 10,
+      "name": "群馬県",
+      "newContracts10k": 19,
+      "heldContracts10k": 306,
+      "households10k": 84,
+      "newPer1000": 220
+    },
+    {
+      "code": 11,
+      "name": "埼玉県",
+      "newContracts10k": 63,
+      "heldContracts10k": 1055,
+      "households10k": 342,
+      "newPer1000": 180
+    },
+    {
+      "code": 12,
+      "name": "千葉県",
+      "newContracts10k": 54,
+      "heldContracts10k": 937,
+      "households10k": 298,
+      "newPer1000": 180
+    },
+    {
+      "code": 13,
+      "name": "東京都",
+      "newContracts10k": 155,
+      "heldContracts10k": 2215,
+      "households10k": 727,
+      "newPer1000": 210
+    },
+    {
+      "code": 14,
+      "name": "神奈川県",
+      "newContracts10k": 79,
+      "heldContracts10k": 1346,
+      "households10k": 447,
+      "newPer1000": 170
+    },
+    {
+      "code": 15,
+      "name": "新潟県",
+      "newContracts10k": 21,
+      "heldContracts10k": 347,
+      "households10k": 90,
+      "newPer1000": 230
+    },
+    {
+      "code": 16,
+      "name": "富山県",
+      "newContracts10k": 10,
+      "heldContracts10k": 184,
+      "households10k": 42,
+      "newPer1000": 250
+    },
+    {
+      "code": 17,
+      "name": "石川県",
+      "newContracts10k": 12,
+      "heldContracts10k": 196,
+      "households10k": 48,
+      "newPer1000": 250
+    },
+    {
+      "code": 18,
+      "name": "福井県",
+      "newContracts10k": 8,
+      "heldContracts10k": 151,
+      "households10k": 29,
+      "newPer1000": 300
+    },
+    {
+      "code": 19,
+      "name": "山梨県",
+      "newContracts10k": 8,
+      "heldContracts10k": 134,
+      "households10k": 36,
+      "newPer1000": 220
+    },
+    {
+      "code": 20,
+      "name": "長野県",
+      "newContracts10k": 18,
+      "heldContracts10k": 308,
+      "households10k": 87,
+      "newPer1000": 200
+    },
+    {
+      "code": 21,
+      "name": "岐阜県",
+      "newContracts10k": 20,
+      "heldContracts10k": 305,
+      "households10k": 81,
+      "newPer1000": 240
+    },
+    {
+      "code": 22,
+      "name": "静岡県",
+      "newContracts10k": 41,
+      "heldContracts10k": 617,
+      "households10k": 158,
+      "newPer1000": 260
+    },
+    {
+      "code": 23,
+      "name": "愛知県",
+      "newContracts10k": 75,
+      "heldContracts10k": 1196,
+      "households10k": 333,
+      "newPer1000": 220
+    },
+    {
+      "code": 24,
+      "name": "三重県",
+      "newContracts10k": 17,
+      "heldContracts10k": 278,
+      "households10k": 77,
+      "newPer1000": 220
+    },
+    {
+      "code": 25,
+      "name": "滋賀県",
+      "newContracts10k": 13,
+      "heldContracts10k": 220,
+      "households10k": 60,
+      "newPer1000": 220
+    },
+    {
+      "code": 26,
+      "name": "京都府",
+      "newContracts10k": 23,
+      "heldContracts10k": 376,
+      "households10k": 120,
+      "newPer1000": 190
+    },
+    {
+      "code": 27,
+      "name": "大阪府",
+      "newContracts10k": 91,
+      "heldContracts10k": 1371,
+      "households10k": 437,
+      "newPer1000": 200
+    },
+    {
+      "code": 28,
+      "name": "兵庫県",
+      "newContracts10k": 49,
+      "heldContracts10k": 799,
+      "households10k": 254,
+      "newPer1000": 190
+    },
+    {
+      "code": 29,
+      "name": "奈良県",
+      "newContracts10k": 11,
+      "heldContracts10k": 191,
+      "households10k": 60,
+      "newPer1000": 190
+    },
+    {
+      "code": 30,
+      "name": "和歌山県",
+      "newContracts10k": 9,
+      "heldContracts10k": 149,
+      "households10k": 43,
+      "newPer1000": 220
+    },
+    {
+      "code": 31,
+      "name": "鳥取県",
+      "newContracts10k": 5,
+      "heldContracts10k": 100,
+      "households10k": 23,
+      "newPer1000": 240
+    },
+    {
+      "code": 32,
+      "name": "島根県",
+      "newContracts10k": 6,
+      "heldContracts10k": 103,
+      "households10k": 28,
+      "newPer1000": 210
+    },
+    {
+      "code": 33,
+      "name": "岡山県",
+      "newContracts10k": 19,
+      "heldContracts10k": 303,
+      "households10k": 84,
+      "newPer1000": 230
+    },
+    {
+      "code": 34,
+      "name": "広島県",
+      "newContracts10k": 27,
+      "heldContracts10k": 430,
+      "households10k": 129,
+      "newPer1000": 210
+    },
+    {
+      "code": 35,
+      "name": "山口県",
+      "newContracts10k": 13,
+      "heldContracts10k": 209,
+      "households10k": 63,
+      "newPer1000": 200
+    },
+    {
+      "code": 36,
+      "name": "徳島県",
+      "newContracts10k": 7,
+      "heldContracts10k": 126,
+      "households10k": 33,
+      "newPer1000": 220
+    },
+    {
+      "code": 37,
+      "name": "香川県",
+      "newContracts10k": 10,
+      "heldContracts10k": 160,
+      "households10k": 43,
+      "newPer1000": 230
+    },
+    {
+      "code": 38,
+      "name": "愛媛県",
+      "newContracts10k": 14,
+      "heldContracts10k": 204,
+      "households10k": 63,
+      "newPer1000": 220
+    },
+    {
+      "code": 39,
+      "name": "高知県",
+      "newContracts10k": 6,
+      "heldContracts10k": 112,
+      "households10k": 33,
+      "newPer1000": 200
+    },
+    {
+      "code": 40,
+      "name": "福岡県",
+      "newContracts10k": 58,
+      "heldContracts10k": 835,
+      "households10k": 250,
+      "newPer1000": 230
+    },
+    {
+      "code": 41,
+      "name": "佐賀県",
+      "newContracts10k": 9,
+      "heldContracts10k": 146,
+      "households10k": 34,
+      "newPer1000": 270
+    },
+    {
+      "code": 42,
+      "name": "長崎県",
+      "newContracts10k": 14,
+      "heldContracts10k": 217,
+      "households10k": 61,
+      "newPer1000": 230
+    },
+    {
+      "code": 43,
+      "name": "熊本県",
+      "newContracts10k": 20,
+      "heldContracts10k": 297,
+      "households10k": 79,
+      "newPer1000": 260
+    },
+    {
+      "code": 44,
+      "name": "大分県",
+      "newContracts10k": 12,
+      "heldContracts10k": 194,
+      "households10k": 53,
+      "newPer1000": 240
+    },
+    {
+      "code": 45,
+      "name": "宮崎県",
+      "newContracts10k": 12,
+      "heldContracts10k": 168,
+      "households10k": 52,
+      "newPer1000": 240
+    },
+    {
+      "code": 46,
+      "name": "鹿児島県",
+      "newContracts10k": 17,
+      "heldContracts10k": 256,
+      "households10k": 79,
+      "newPer1000": 210
+    },
+    {
+      "code": 47,
+      "name": "沖縄県",
+      "newContracts10k": 12,
+      "heldContracts10k": 162,
+      "households10k": 70,
+      "newPer1000": 170
+    }
+  ]
+}
