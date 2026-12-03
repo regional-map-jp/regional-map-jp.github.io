@@ -50,7 +50,47 @@ jobs:
           with open('census-mesh-2020.json','w') as f:
               json.dump({'source':'2020 Census, Statistics Bureau, JGD2000; mirror of e-Stat','population':total,'prefectures':parts},f,separators=(',',':'))
           print('Prefectures:',len(parts),'Meshes:',len(seen),'Population:',total)
+          import math
+          branches=json.load(open('branches.json'))
+          coords=json.load(open('coordinates.json'))
+          sites=[(b['company'],coords[b['address']]) for b in branches if b['type']=='営業拠点' and b['address'] in coords and b['company'] in ('AS','ADIS')]
+          assert sites
+          def center(c):
+              lat=int(c[:2])*2/3+int(c[4])/12+int(c[6])/120
+              lon=100+int(c[2:4])+int(c[5])/8+int(c[7])/80
+              q=int(c[8])-1
+              assert 0<=q<=3
+              return lat+(q//2+.5)/240,lon+(q%2+.5)/160
+          def distance(a,b):
+              x,y=map(math.radians,a); u,v=map(math.radians,b)
+              return 12742*math.asin(min(1,math.sqrt(math.sin((u-x)/2)**2+math.cos(x)*math.cos(u)*math.sin((v-y)/2)**2)))
+          radii=[5,10,20,30,50]
+          result={}
+          for i,rows in parts.items():
+              totals=[0,0]
+              counts={str(k):{c:[0,0] for c in ('AS','ADIS','both')} for k in radii}
+              for code,p,h in rows:
+                  totals[0]+=p; totals[1]+=h
+                  if not p and not h: continue
+                  a=center(code)
+                  near={'AS':float('inf'),'ADIS':float('inf')}
+                  for company,b in sites:
+                      if abs(a[0]-b[0])>.46 or abs(a[1]-b[1])>.75: continue
+                      near[company]=min(near[company],distance(a,b))
+                  near['both']=min(near.values())
+                  for k in radii:
+                      for c,d in near.items():
+                          if d<=k:
+                              counts[str(k)][c][0]+=p
+                              counts[str(k)][c][1]+=h
+              result[i]={'total':totals,'covered':counts}
+          assert sum(v['total'][0] for v in result.values())==total
+          with open('market-coverage-2020.json','w') as f:
+              json.dump({'year':2020,'method':'500m mesh center, straight-line distance','sites':len(sites),'prefectures':result},f,separators=(',',':'))
+          print('Coverage computed:',len(result),'prefectures;',len(sites),'sites')
       - uses: actions/upload-artifact@v4
         with:
           name: census-mesh-2020
-          path: census-mesh-2020.json
+          path: |
+            census-mesh-2020.json
+            market-coverage-2020.json
