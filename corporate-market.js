@@ -1,7 +1,7 @@
 (() => {
   const launch = document.createElement('button');
   launch.type = 'button';
-  launch.textContent = '法人マーケット分析';
+  launch.textContent = '法人潜在市場分析';
   launch.setAttribute('aria-expanded', 'false');
   launch.setAttribute('aria-controls', 'corporate-market');
   document.getElementById('app-version').before(launch);
@@ -12,7 +12,7 @@
   panel.style.padding = '12px';
   panel.setAttribute('aria-labelledby', 'corporate-market-title');
   panel.innerHTML = `
-    <h2 id="corporate-market-title" tabindex="-1">法人マーケット分析</h2>
+    <h2 id="corporate-market-title" tabindex="-1">法人潜在市場分析</h2>
     <button type="button">閉じる</button>
     <p>2021年6月時点の民営法人（会社・会社以外の法人）の事業所と、地図に登録されたAS・ADISの営業拠点を比較します。</p>
     <p>事業所数と従業者数は選択した業種で集計します。営業拠点数は地域内の全登録営業拠点です。拠点あたり事業所数は、この営業拠点数で割った参考値です。</p>
@@ -132,7 +132,7 @@
       ['営業拠点数', '地図に登録された各地域のAS・ADISの全営業拠点'],
       ['拠点あたり事業所数', '対象業種の法人事業所数 ÷ 地域内の全登録営業拠点数'],
     ];
-    const fileName = `法人マーケット分析_${industryLabel}_${modeLabel}`.replace(/[\\/:*?"<>|]/g, '_');
+    const fileName = `法人潜在市場分析_${industryLabel}_${modeLabel}`.replace(/[\\/:*?"<>|]/g, '_');
     downloadWorkbook(fileName, [results, notes], [modeLabel, '集計条件・出典']);
   });
   panel.querySelector('button').addEventListener('click', () => {
@@ -174,7 +174,7 @@
       status.textContent = '';
     } catch {
       data = undefined;
-      status.textContent = '集計データを読み込めませんでした。法人マーケット分析ボタンで再試行できます。';
+      status.textContent = '集計データを読み込めませんでした。法人潜在市場分析ボタンで再試行できます。';
     } finally {
       loading = false;
     }
