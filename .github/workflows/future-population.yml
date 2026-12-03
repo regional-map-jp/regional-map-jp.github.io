@@ -63,12 +63,18 @@ jobs:
               for k in radii:
                   for j,ix in enumerate(mt.query_ball_point(sp,2*np.sin(k/12742))):
                       if ix: per[str(k)][j]+=vals[ix].sum(axis=0)
+          import shutil,io
+          def dbfs(z):
+              for n in z.namelist():
+                  if n.lower().endswith('.dbf'):
+                      yield z,n
+                  elif n.lower().endswith('.zip'):
+                      with zipfile.ZipFile(io.BytesIO(z.read(n))) as sub:
+                          yield from dbfs(sub)
           with zipfile.ZipFile('future.zip') as z:
-              names=[n for n in z.namelist() if n.lower().endswith('.dbf')]
-              assert names,names
-              for n in names:
-                  with z.open(n) as src,open('temp.dbf','wb') as dst:
-                      import shutil
+              print('Archive members:',z.namelist()[:20],flush=True)
+              for archive,n in dbfs(z):
+                  with archive.open(n) as src,open('temp.dbf','wb') as dst:
                       shutil.copyfileobj(src,dst)
                   reader=shapefile.Reader(dbf='temp.dbf',encoding='cp932')
                   keys=[f[0] for f in reader.fields[1:]]
