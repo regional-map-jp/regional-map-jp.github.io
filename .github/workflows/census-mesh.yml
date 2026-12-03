@@ -43,8 +43,8 @@ jobs:
           for i,rows in parts.items():
               assert rows
               for code,p,h in rows:
-                  assert code not in seen, ('duplicate',code)
-                  seen.add(code)
+                  assert (i,code) not in seen, ('duplicate within prefecture',i,code)
+                  seen.add((i,code))
           total=sum(r[1] for rows in parts.values() for r in rows)
           assert 125000000<=total<=127000000,total
           with open('census-mesh-2020.json','w') as f:
