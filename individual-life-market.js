@@ -1,7 +1,7 @@
 (() => {
   const launch = document.createElement('button');
   launch.type = 'button';
-  launch.textContent = '個人生保マーケット分析';
+  launch.textContent = '個人生保潜在市場分析';
   launch.setAttribute('aria-controls', 'individual-life-market');
   launch.setAttribute('aria-expanded', 'false');
   const header = document.querySelector('header');
@@ -13,7 +13,7 @@
   panel.style.padding = '12px';
   panel.setAttribute('aria-labelledby', 'individual-life-market-title');
   panel.innerHTML = `
-    <h2 id="individual-life-market-title" tabindex="-1">個人生保マーケット分析</h2>
+    <h2 id="individual-life-market-title" tabindex="-1">個人生保潜在市場分析</h2>
     <button type="button">閉じる</button>
     <p>生命保険協会加盟会社の個人保険。新契約は2025年度（転換後契約を除く）、保有契約は2025年度末。営業拠点数は地図に登録されたAS・ADISの拠点です。</p>
     <p>契約件数は原表の万件単位です。1,000世帯あたりの新契約件数は都道府県・全国では原表の世帯あたり件数を換算し、12エリアでは公表された件数・世帯数の合計から概算します。原表の公表単位での端数処理により、地域を足し上げた値と全国の公表値には差があります。</p>
@@ -110,7 +110,7 @@
       ['営業拠点数', '地図に登録されたAS・ADISの営業拠点数'],
     ];
     downloadWorkbook(
-      `個人生保マーケット分析_${data.fiscalYear}年度_${modeLabel}`,
+      `個人生保潜在市場分析_${data.fiscalYear}年度_${modeLabel}`,
       [results, notes],
       [modeLabel, '集計条件・出典']
     );
@@ -155,7 +155,7 @@
       status.textContent = '';
     } catch {
       data = undefined;
-      status.textContent = '集計データを読み込めませんでした。個人生保マーケット分析ボタンで再試行できます。';
+      status.textContent = '集計データを読み込めませんでした。個人生保潜在市場分析ボタンで再試行できます。';
     } finally {
       loading = false;
     }
