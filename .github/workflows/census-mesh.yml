@@ -105,6 +105,7 @@ jobs:
           candidates=[o for o in offices if isinstance(o.get('lat'),(int,float)) and isinstance(o.get('lng'),(int,float))]
           cp=xyz([(o['lat'],o['lng']) for o in candidates])
           output={}
+          plans={}
           for k in radii:
               uncovered=nearest>chord(k)
               hits=tree.query_ball_point(cp,chord(k))
@@ -116,6 +117,30 @@ jobs:
                   n=int(by.sum())
                   if n: ranked.append({'name':o['name'],'code':str(o['code']),'lat':o['lat'],'lng':o['lng'],'households':n,'byPref':{str(i):int(by[i]) for i in range(1,48) if by[i]}})
               output[str(k)]=sorted(ranked,key=lambda x:-x['households'])
+              remaining=uncovered.copy()
+              total_h=int(weights.sum())
+              covered=total_h-int(weights[remaining].sum())
+              seq=[]
+              ixlist=[np.asarray(ix,dtype=int) for ix in hits]
+              import heapq
+              heap=[(-int(weights[ix[remaining[ix]]].sum()),j) for j,ix in enumerate(ixlist)]
+              heapq.heapify(heap)
+              while heap and covered<total_h:
+                  neg,j=heapq.heappop(heap)
+                  ix=ixlist[j]
+                  active=ix[remaining[ix]]
+                  gain=int(weights[active].sum())
+                  if gain < -neg:
+                      heapq.heappush(heap,(-gain,j))
+                      continue
+                  if gain==0: break
+                  remaining[active]=False
+                  covered+=gain
+                  o=candidates[j]
+                  seq.append({'name':o['name'],'code':str(o['code']),'lat':o['lat'],'lng':o['lng'],'gain':gain,'covered':covered})
+              plans[str(k)]={'total':total_h,'initial':total_h-int(weights[uncovered].sum()),'steps':seq}
+          with open('coverage-plans-2020.json','w') as f:
+              json.dump({'year':2020,'method':'greedy municipal office candidates','radii':plans},f,ensure_ascii=False,separators=(',',':'))
           with open('optimal-sites-2020.json','w') as f:
               json.dump({'year':2020,'method':'municipal office candidate, individual marginal household coverage','radii':output},f,ensure_ascii=False,separators=(',',':'))
       - uses: actions/upload-artifact@v4
@@ -128,7 +153,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add market-coverage-2020.json optimal-sites-2020.json
+          git add market-coverage-2020.json optimal-sites-2020.json coverage-plans-2020.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish validated census coverage aggregates"
           git pull --rebase origin main
