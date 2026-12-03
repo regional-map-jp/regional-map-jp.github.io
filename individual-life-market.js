@@ -5,7 +5,7 @@
   launch.setAttribute('aria-controls', 'individual-life-market');
   launch.setAttribute('aria-expanded', 'false');
   const header = document.querySelector('header');
-  header.append(launch);
+  document.getElementById('app-version').before(launch);
 
   const panel = document.createElement('section');
   panel.id = 'individual-life-market';

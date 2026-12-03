@@ -4,7 +4,7 @@
   launch.textContent = '法人マーケット分析';
   launch.setAttribute('aria-expanded', 'false');
   launch.setAttribute('aria-controls', 'corporate-market');
-  document.querySelector('header').append(launch);
+  document.getElementById('app-version').before(launch);
 
   const panel = document.createElement('section');
   panel.id = 'corporate-market';
