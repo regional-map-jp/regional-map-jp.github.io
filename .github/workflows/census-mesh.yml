@@ -1,0 +1,56 @@
+name: Census mesh acquisition
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/census-mesh.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate census mesh
+        shell: python
+        run: |
+          import csv, io, zipfile, urllib.request, json, concurrent.futures
+          base='https://huggingface.co/datasets/yuiseki/estat-census-mesh-500m-2020/resolve/main/raw/2026-10-13/H/T001101/'
+          def load(i):
+              url=base+f'tblT001101H{i:02d}.zip'
+              with urllib.request.urlopen(url,timeout=60) as r: raw=r.read()
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  files=[n for n in z.namelist() if n.lower().endswith(('.txt','.csv'))]
+                  assert len(files)==1, files
+                  rows=csv.DictReader(io.StringIO(z.read(files[0]).decode('cp932')))
+                  labels=next(rows)
+                  household=[k for k,v in labels.items() if '世帯総数' in v.replace(' ','').replace('　','')]
+                  assert len(household)==1, household
+                  out=[]
+                  for row in rows:
+                      code=row['KEY_CODE'].strip()
+                      assert len(code)==9 and code.isdigit(), code
+                      p=int(row['T001101001'].strip().replace(',',''))
+                      h=int(row[household[0]].strip().replace(',',''))
+                      assert p>=0 and h>=0
+                      out.append([code,p,h])
+                  return i,out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+              parts=dict(ex.map(load,range(1,48)))
+          assert len(parts)==47
+          seen=set()
+          for i,rows in parts.items():
+              assert rows
+              for code,p,h in rows:
+                  assert code not in seen, ('duplicate',code)
+                  seen.add(code)
+          total=sum(r[1] for rows in parts.values() for r in rows)
+          assert 125000000<=total<=127000000,total
+          with open('census-mesh-2020.json','w') as f:
+              json.dump({'source':'2020 Census, Statistics Bureau, JGD2000; mirror of e-Stat','population':total,'prefectures':parts},f,separators=(',',':'))
+          print('Prefectures:',len(parts),'Meshes:',len(seen),'Population:',total)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: census-mesh-2020
+          path: census-mesh-2020.json
