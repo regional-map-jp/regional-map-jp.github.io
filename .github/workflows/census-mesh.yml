@@ -100,6 +100,19 @@ jobs:
           weights=np.array([x[2] for x in cells],dtype=np.int64)
           points=xyz([x[1] for x in cells])
           nearest=cKDTree(xyz([b for c,b in sites])).query(points)[0]
+          # Encode the exact set of covering branches for each inhabited mesh.
+          branch_rows=[b for b in branches if b['type']=='営業拠点' and b['address'] in coords and b['company'] in ('AS','ADIS')]
+          site_tree=cKDTree(xyz([b for c,b in sites]))
+          closure={}
+          for k in radii:
+              groups={}
+              for ix,h in zip(site_tree.query_ball_point(points,chord(k)),weights):
+                  if not ix: continue
+                  key=tuple(sorted(ix))
+                  groups[key]=groups.get(key,0)+int(h)
+              closure[str(k)]=[[list(ix),h] for ix,h in groups.items()]
+          with open('closure-coverage-2020.json','w') as f:
+              json.dump({'year':2020,'total':int(weights.sum()),'sites':branch_rows,'radii':closure},f,ensure_ascii=False,separators=(',',':'))
           tree=cKDTree(points)
           offices=json.load(open('municipal-offices.json'))
           candidates=[o for o in offices if isinstance(o.get('lat'),(int,float)) and isinstance(o.get('lng'),(int,float))]
@@ -153,7 +166,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add market-coverage-2020.json optimal-sites-2020.json coverage-plans-2020.json
+          git add market-coverage-2020.json optimal-sites-2020.json coverage-plans-2020.json closure-coverage-2020.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish validated census coverage aggregates"
           git pull --rebase origin main
