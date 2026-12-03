@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - run: pip install numpy scipy
       - name: Download and validate census mesh
         shell: python
         run: |
@@ -88,6 +89,35 @@ jobs:
           with open('market-coverage-2020.json','w') as f:
               json.dump({'year':2020,'method':'500m mesh center, straight-line distance','sites':len(sites),'prefectures':result},f,separators=(',',':'))
           print('Coverage computed:',len(result),'prefectures;',len(sites),'sites')
+          import numpy as np
+          from scipy.spatial import cKDTree
+          def xyz(points):
+              a=np.radians(np.asarray(points,dtype=float))
+              return np.column_stack((np.cos(a[:,0])*np.cos(a[:,1]),np.cos(a[:,0])*np.sin(a[:,1]),np.sin(a[:,0])))
+          def chord(k): return 2*np.sin(k/12742)
+          cells=[(i,center(code),h) for i,rows in parts.items() for code,p,h in rows if h>0]
+          ids=np.array([x[0] for x in cells])
+          weights=np.array([x[2] for x in cells],dtype=np.int64)
+          points=xyz([x[1] for x in cells])
+          nearest=cKDTree(xyz([b for c,b in sites])).query(points)[0]
+          tree=cKDTree(points)
+          offices=json.load(open('municipal-offices.json'))
+          candidates=[o for o in offices if isinstance(o.get('lat'),(int,float)) and isinstance(o.get('lng'),(int,float))]
+          cp=xyz([(o['lat'],o['lng']) for o in candidates])
+          output={}
+          for k in radii:
+              uncovered=nearest>chord(k)
+              hits=tree.query_ball_point(cp,chord(k))
+              ranked=[]
+              for o,ix in zip(candidates,hits):
+                  ix=np.asarray(ix,dtype=int)
+                  ix=ix[uncovered[ix]]
+                  by=np.bincount(ids[ix],weights=weights[ix],minlength=48)
+                  n=int(by.sum())
+                  if n: ranked.append({'name':o['name'],'code':str(o['code']),'lat':o['lat'],'lng':o['lng'],'households':n,'byPref':{str(i):int(by[i]) for i in range(1,48) if by[i]}})
+              output[str(k)]=sorted(ranked,key=lambda x:-x['households'])
+          with open('optimal-sites-2020.json','w') as f:
+              json.dump({'year':2020,'method':'municipal office candidate, individual marginal household coverage','radii':output},f,ensure_ascii=False,separators=(',',':'))
       - uses: actions/upload-artifact@v4
         with:
           name: census-mesh-2020
@@ -98,7 +128,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add market-coverage-2020.json
+          git add market-coverage-2020.json optimal-sites-2020.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish validated census coverage aggregates"
           git pull --rebase origin main
