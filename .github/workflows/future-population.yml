@@ -1,0 +1,96 @@
+name: Future population mesh
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/future-population.yml'
+permissions:
+  contents: write
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy scipy pyshp requests
+      - shell: python
+        run: |
+          import requests,re,zipfile,os,json,shapefile,numpy as np
+          from scipy.spatial import cKDTree
+          from urllib.parse import urljoin
+          page='https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-mesh500r6.html'
+          html=requests.get(page,timeout=60).text
+          filename='500m_mesh_2024_SHP.zip'
+          urls=re.findall(r'[^"\x27\s<>]*500m_mesh_2024_SHP\.zip',html)
+          urls=[urljoin(page,u) for u in urls if '/' in u]
+          urls+=['https://nlftp.mlit.go.jp/ksj/gml/data/mesh500r6/mesh500r6/500m_mesh_2024_SHP.zip','https://nlftp.mlit.go.jp/ksj/gml/data/mesh500r6/500m_mesh_2024_SHP.zip']
+          for u in dict.fromkeys(urls):
+              try:
+                  with requests.get(u,stream=True,timeout=120) as r:
+                      r.raise_for_status()
+                      with open('future.zip','wb') as f:
+                          for chunk in r.iter_content(1048576): f.write(chunk)
+                  if zipfile.is_zipfile('future.zip'): break
+              except requests.RequestException: continue
+          else: raise RuntimeError('Official ZIP URL unavailable')
+          years=[2025,2030,2040,2050,2060,2070]
+          fields=[f'{p}_{y}' for y in years for p in ['PTN','PTB','PTC']]
+          branches=json.load(open('branches.json'))
+          coords=json.load(open('coordinates.json'))
+          sites=[b for b in branches if b['type']=='営業拠点' and b['address'] in coords and b['company'] in ('AS','ADIS')]
+          def xyz(a):
+              a=np.radians(np.asarray(a,dtype=float))
+              return np.column_stack((np.cos(a[:,0])*np.cos(a[:,1]),np.cos(a[:,0])*np.sin(a[:,1]),np.sin(a[:,0])))
+          sp=xyz([coords[b['address']] for b in sites])
+          tree=cKDTree(sp)
+          radii=[5,10,20,30,50]
+          totals={}; covered={str(k):{} for k in radii}; per={str(k):np.zeros((len(sites),len(fields))) for k in radii}
+          def center(c):
+              c=str(c).strip()
+              assert len(c)==9,c
+              q=int(c[8])-1
+              return int(c[:2])*2/3+int(c[4])/12+int(c[6])/120+(q//2+.5)/240,100+int(c[2:4])+int(c[5])/8+int(c[7])/80+(q%2+.5)/160
+          def process(rows):
+              ids=np.array([r[0] for r in rows]); pts=xyz([r[1] for r in rows]); vals=np.array([r[2] for r in rows])
+              nearest=tree.query(pts)[0]
+              for i in np.unique(ids):
+                  mask=ids==i
+                  totals[i]=totals.get(i,np.zeros(len(fields)))+vals[mask].sum(axis=0)
+                  for k in radii:
+                      d=covered[str(k)]
+                      d[i]=d.get(i,np.zeros(len(fields)))+vals[mask & (nearest<=2*np.sin(k/12742))].sum(axis=0)
+              mt=cKDTree(pts)
+              for k in radii:
+                  for j,ix in enumerate(mt.query_ball_point(sp,2*np.sin(k/12742))):
+                      if ix: per[str(k)][j]+=vals[ix].sum(axis=0)
+          with zipfile.ZipFile('future.zip') as z:
+              names=[n for n in z.namelist() if n.lower().endswith('.dbf')]
+              assert names,names
+              for n in names:
+                  with z.open(n) as src,open('temp.dbf','wb') as dst:
+                      import shutil
+                      shutil.copyfileobj(src,dst)
+                  reader=shapefile.Reader(dbf='temp.dbf',encoding='cp932')
+                  keys=[f[0] for f in reader.fields[1:]]
+                  assert all(f in keys for f in fields+['MESH_ID','SHICODE']),keys
+                  batch=[]
+                  for r in reader.iterRecords(fields=['MESH_ID','SHICODE']+fields):
+                      d=r.as_dict()
+                      code=str(d['SHICODE']).split('.')[0].zfill(5)[:2]
+                      v=[float(d[f] or 0) for f in fields]
+                      assert all(x>=0 for x in v),v
+                      batch.append((code,center(d['MESH_ID']),v))
+                      if len(batch)>=20000: process(batch);batch=[]
+                  if batch: process(batch)
+                  reader.close()
+          assert len(totals)==47, list(totals)
+          assert 115e6<sum(v[0] for v in totals.values())<130e6
+          out={'years':years,'source':page,'prefectures':{i:{'total':v.tolist(),'covered':{str(k):covered[str(k)][i].tolist() for k in radii}} for i,v in totals.items()},'sites':sites,'sitePopulation':{k:v.tolist() for k,v in per.items()}}
+          json.dump(out,open('future-population.json','w'),ensure_ascii=False,separators=(',',':'))
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add future-population.json
+          git commit -m "Publish future population aggregates" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
