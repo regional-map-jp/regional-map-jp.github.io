@@ -1,0 +1,60 @@
+name: Drive time batch
+on:
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: Starting office index (0 based)
+        default: '0'
+        required: true
+      count:
+        description: Number of offices (maximum 10)
+        default: '5'
+        required: true
+permissions:
+  contents: read
+jobs:
+  calculate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calculate batch
+        shell: python
+        env:
+          OFFSET: ${{ inputs.offset }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          import json, os, urllib.request, urllib.error, time
+          rows=[r for r in json.load(open('branches.json')) if r.get('type')=='営業拠点']
+          coords=json.load(open('coordinates.json'))
+          offset=int(os.environ['OFFSET'])
+          count=int(os.environ['COUNT'])
+          assert offset>=0 and 1<=count<=10
+          features=[]; failures=[]
+          for r in rows[offset:offset+count]:
+              try:
+                  lat,lon=coords[r['address']]
+                  query={'locations':[{'lat':lat,'lon':lon}],'costing':'auto','contours':[{'time':30},{'time':60}],'polygons':True,'denoise':0.5,'generalize':50}
+                  req=urllib.request.Request('https://valhalla1.openstreetmap.de/isochrone',data=json.dumps(query).encode(),headers={'User-Agent':'RegionalMapValidation/1.0','Content-Type':'application/json'},method='POST')
+                  with urllib.request.urlopen(req,timeout=90) as response:
+                      result=json.load(response)
+                  batch=[]
+                  for f in result['features']:
+                      minutes=int(f['properties']['contour'])
+                      assert minutes in (30,60) and f['geometry']['type'] in ('Polygon','MultiPolygon')
+                      f['properties'].update(company=r['company'],name=r['name'],minutes=minutes,method='Valhalla OSM auto; land clipping not applied')
+                      batch.append(f)
+                  assert sorted(f['properties']['minutes'] for f in batch)==[30,60]
+                  features.extend(batch)
+              except Exception as e:
+                  failures.append({'company':r['company'],'name':r['name'],'error':str(e)})
+                  if isinstance(e,urllib.error.HTTPError) and e.code in (403,429): break
+              time.sleep(15)
+          json.dump({'type':'FeatureCollection','features':features},open('drive-time-batch.geojson','w'),ensure_ascii=False)
+          json.dump({'offset':offset,'requested':count,'total':len(rows),'success':len(features)//2,'failures':failures},open('drive-time-report.json','w'),ensure_ascii=False)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drive-time-batch
+          path: |
+            drive-time-batch.geojson
+            drive-time-report.json
