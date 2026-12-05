@@ -1,0 +1,41 @@
+name: Free routing environment test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check capacity
+        run: |
+          free -h
+          df -h
+      - name: Start regional Valhalla
+        run: |
+          mkdir -p routing-data
+          docker run -d --name routing -p 127.0.0.1:8002:8002 -v "$PWD/routing-data:/custom_files" -e tile_urls=https://download.geofabrik.de/asia/japan/hokkaido-latest.osm.pbf -e serve_tiles=True -e build_tar=True ghcr.io/valhalla/valhalla-scripted:latest
+      - name: Wait and test Sapporo
+        run: |
+          for i in $(seq 1 120); do
+            if curl --max-time 30 -fsS -H 'Content-Type: application/json' -d '{"locations":[{"lat":43.0687,"lon":141.3508}],"costing":"auto","contours":[{"time":30},{"time":60}],"polygons":true}' http://127.0.0.1:8002/isochrone > test.geojson; then
+              python -c 'import json; f=json.load(open("test.geojson"))["features"]; assert sorted(int(x["properties"]["contour"]) for x in f)==[30,60]'
+              exit 0
+            fi
+            docker inspect -f '{{.State.Running}}' routing | grep -q true || exit 1
+            sleep 30
+          done
+          exit 1
+      - name: Diagnostics
+        if: always()
+        run: |
+          docker logs routing > routing.log 2>&1 || true
+          df -h
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: free-routing-test
+          path: |
+            test.geojson
+            routing.log
