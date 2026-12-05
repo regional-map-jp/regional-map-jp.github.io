@@ -63,6 +63,10 @@
   const format = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
   let data;
   let loading = false;
+  const expanded = new Set();
+  const style = document.createElement('style');
+  style.textContent = '#corporate-market th:first-child{position:sticky;left:0;background:#161b22;z-index:1;text-align:left} #corporate-market .region-toggle{font:inherit;color:inherit;background:transparent;border:0;padding:6px 4px;cursor:pointer;text-align:left} #corporate-market .pref-child th{padding-left:20px;background:#24313a} #corporate-market .pref-child td{background:#24313a}';
+  panel.append(style);
 
   function makeRow(row) {
     const tr = document.createElement('tr');
@@ -98,15 +102,48 @@
       return withRatio({ ...row, establishments, employees });
     }) : data.prefectures;
     let regions = prefectures;
+    const children = new Map();
     if (mode.value === 'areas') {
       const byCode = new Map(prefectures.map((row) => [row.code, row]));
       regions = Object.entries(marketAreaPrefectureCodes).map(([name, codes]) =>
-        summarize(name + 'エリア', codes.map((code) => byCode.get(code)))
+        { const members = codes.map((code) => byCode.get(code)); const label = name + 'エリア'; children.set(label, members); return summarize(label, members); }
       );
     }
     const key = sort.value;
     const sorted = regions.slice().sort((a, b) => (b[key] ?? -1) - (a[key] ?? -1));
-    table.tBodies[0].replaceChildren(...sorted.map(makeRow));
+    const rows = [];
+    for (const region of sorted) {
+      const tr = makeRow(region);
+      const members = children.get(region.name);
+      if (members) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'region-toggle';
+        button.textContent = (expanded.has(region.name) ? '▼ ' : '▶ ') + region.name;
+        button.setAttribute('aria-expanded', String(expanded.has(region.name)));
+        button.onclick = () => { if (expanded.has(region.name)) expanded.delete(region.name); else expanded.add(region.name); render(); };
+        tr.cells[0].replaceChildren(button);
+        rows.push(tr);
+        if (expanded.has(region.name)) {
+          for (const member of members.slice().sort((a,b)=>(b[key] ?? -1)-(a[key] ?? -1))) {
+            const child = makeRow(member);
+            child.className = 'pref-child';
+            const link = document.createElement('button');
+            link.type = 'button';
+            link.className = 'region-toggle';
+            link.textContent = member.name;
+            link.onclick = () => {
+              const select = document.getElementById('pref');
+              const option = Array.from(select.options).find(o=>o.textContent===member.name);
+              if(option){select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('map').scrollIntoView({block:'start'});}
+            };
+            child.cells[0].replaceChildren(link);
+            rows.push(child);
+          }
+        }
+      } else rows.push(tr);
+    }
+    table.tBodies[0].replaceChildren(...rows);
     table.tFoot.replaceChildren(makeRow(summarize('全国', prefectures)));
     table.hidden = false;
   }
@@ -117,8 +154,8 @@
   exportButton.addEventListener('click', () => {
     const modeLabel = mode.selectedOptions[0].textContent;
     const industryLabel = industry.selectedOptions[0].textContent;
-    const results = Array.from(table.rows, (row) =>
-      Array.from(row.cells, (cell) => cell.textContent)
+    const results = Array.from(table.rows).filter(row => !row.classList.contains('pref-child')).map((row) =>
+      Array.from(row.cells, (cell) => cell.textContent.replace(/^[▼▶] /, ''))
     );
     const notes = [
       ['項目', '内容'],
