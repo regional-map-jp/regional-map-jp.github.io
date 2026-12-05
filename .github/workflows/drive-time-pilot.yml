@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install osmnx==2.0.6 scipy
+      - run: pip install osmnx==2.0.6 scipy scikit-learn
       - name: Calculate approximate road reachability
         run: |
           python - <<'PY'
