@@ -1,0 +1,74 @@
+name: Nationwide drive-time quality audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calculate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        region: [hokkaido, tohoku, kanto, chubu, kinki, chugoku, shikoku, kyushu]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start routing
+        run: |
+          mkdir -p routing-data
+          docker run -d --name routing -p 127.0.0.1:8002:8002 -v "$PWD/routing-data:/custom_files" -e tile_urls=https://download.geofabrik.de/asia/japan/${{ matrix.region == 'kinki' && 'kansai' || matrix.region }}-latest.osm.pbf -e serve_tiles=True -e build_tar=True ghcr.io/valhalla/valhalla-scripted:latest
+      - run: pip install shapely
+      - name: Calculate offices
+        shell: python
+        env:
+          REGION: ${{ matrix.region }}
+        run: |
+          import json, os, time, urllib.request
+          region=os.environ['REGION']
+          groups={'hokkaido':'北海道','tohoku':'青森県 岩手県 宮城県 秋田県 山形県 福島県','kanto':'東京都 神奈川県 埼玉県 千葉県 茨城県 栃木県 群馬県','chubu':'新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県','kinki':'三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県','chugoku':'鳥取県 島根県 岡山県 広島県 山口県','shikoku':'徳島県 香川県 愛媛県 高知県','kyushu':'福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'}
+          rows=[r for r in json.load(open('branches.json')) if r.get('type')=='営業拠点' and any(r['address'].startswith(p) for p in groups[region].split())]
+          coords=json.load(open('coordinates.json'))
+          features=[]; failures=[]; audit=[]
+          national=json.load(open('national-drive-time.geojson'))['features']
+          from shapely.geometry import shape, Point
+          import math
+          def query(r):
+              lat,lon=coords[r['address']]
+              q={'locations':[{'lat':lat,'lon':lon}],'costing':'auto','contours':[{'time':30},{'time':60}],'polygons':True,'denoise':0.5,'generalize':50}
+              req=urllib.request.Request('http://127.0.0.1:8002/isochrone',data=json.dumps(q).encode(),headers={'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=90) as response: return json.load(response)
+          for i in range(240):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8002/status',timeout=10): break
+              except Exception: time.sleep(30)
+          else: raise RuntimeError('Routing startup timeout')
+          for r in rows:
+              lat,lon=coords[r['address']]
+              polygons=[shape(f['geometry']) for f in national if f['properties']['company']==r['company'] and f['properties']['name']==r['name'] and f['properties']['minutes']==60]
+              for km in (5,10,20):
+                  for bearing in range(0,360,45):
+                      a=math.radians(bearing)
+                      y=lat+km*math.cos(a)/111.2
+                      x=lon+km*math.sin(a)/(111.2*math.cos(math.radians(lat)))
+                      if any(p.covers(Point(x,y)) for p in polygons): continue
+                      q={'locations':[{'lat':lat,'lon':lon},{'lat':y,'lon':x,'radius':500}],'costing':'auto','costing_options':{'auto':{'use_highways':1.0}}}
+                      try:
+                          req=urllib.request.Request('http://127.0.0.1:8002/route',data=json.dumps(q).encode(),headers={'Content-Type':'application/json'})
+                          with urllib.request.urlopen(req,timeout=30) as response: result=json.load(response)
+                          sec=result['trip']['summary']['time']
+                          audit.append({'company':r['company'],'name':r['name'],'lat':y,'lon':x,'km':km,'seconds':sec,'candidate_gap':sec<=3600})
+                      except Exception as e: audit.append({'name':r['name'],'lat':y,'lon':x,'error':str(e)})
+              print('Audited',r['name'],flush=True)
+          json.dump(audit,open(region+'-report.json','w'),ensure_ascii=False)
+      - name: Logs
+        if: always()
+        run: docker logs routing > routing.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-${{ matrix.region }}
+          path: |
+            *.geojson
+            *-report.json
+            routing.log
