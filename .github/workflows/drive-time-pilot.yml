@@ -16,6 +16,13 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install osmnx==2.0.6 scipy scikit-learn
+      - name: Download regional road extract
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y osmium-tool
+          curl --fail --location --retry 3 --retry-delay 30 https://download.geofabrik.de/asia/japan/kanto-latest.osm.pbf -o kanto.osm.pbf
+          osmium tags-filter kanto.osm.pbf w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link -o roads.osm.pbf
+          osmium cat roads.osm.pbf -o roads.osm
       - name: Calculate approximate road reachability
         run: |
           python - <<'PY'
@@ -31,12 +38,12 @@ jobs:
           assert rows
           ox.settings.requests_timeout=240
           ox.settings.log_console=True
+          G=ox.graph.graph_from_xml('roads.osm',simplify=True,retain_all=True)
+          G=ox.routing.add_edge_speeds(G,fallback=30)
+          G=ox.routing.add_edge_travel_times(G)
           features=[]
           for r in rows:
               lat,lon=coords[r['address']]
-              G=ox.graph.graph_from_point((lat,lon),dist=65000,network_type='drive',custom_filter='["highway"~"motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link"]')
-              G=ox.routing.add_edge_speeds(G,fallback=30)
-              G=ox.routing.add_edge_travel_times(G)
               n=ox.distance.nearest_nodes(G,lon,lat)
               d=nx.single_source_dijkstra_path_length(G,n,cutoff=3600,weight='travel_time')
               for m in (30,60):
