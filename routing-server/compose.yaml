@@ -1,0 +1,13 @@
+services:
+  valhalla:
+    image: ghcr.io/valhalla/valhalla-scripted:latest
+    ports:
+      - "127.0.0.1:8002:8002"
+    volumes:
+      - ./custom_files:/custom_files
+    environment:
+      tile_urls: https://download.geofabrik.de/asia/japan-latest.osm.pbf
+      serve_tiles: "True"
+      build_tar: "True"
+      use_tiles_ignore_pbf: "False"
+    restart: unless-stopped
