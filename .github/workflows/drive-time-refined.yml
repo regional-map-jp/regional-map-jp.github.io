@@ -1,0 +1,63 @@
+name: Nationwide refined drive-time polygons
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calculate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        region: [hokkaido, tohoku, kanto, chubu, kinki, chugoku, shikoku, kyushu]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start routing
+        run: |
+          mkdir -p routing-data
+          docker run -d --name routing -p 127.0.0.1:8002:8002 -v "$PWD/routing-data:/custom_files" -e tile_urls=https://download.geofabrik.de/asia/japan/${{ matrix.region == 'kinki' && 'kansai' || matrix.region }}-latest.osm.pbf -e serve_tiles=True -e build_tar=True ghcr.io/valhalla/valhalla-scripted:latest
+      - name: Calculate offices
+        shell: python
+        env:
+          REGION: ${{ matrix.region }}
+        run: |
+          import json, os, time, urllib.request
+          region=os.environ['REGION']
+          groups={'hokkaido':'北海道','tohoku':'青森県 岩手県 宮城県 秋田県 山形県 福島県','kanto':'東京都 神奈川県 埼玉県 千葉県 茨城県 栃木県 群馬県','chubu':'新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県','kinki':'三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県','chugoku':'鳥取県 島根県 岡山県 広島県 山口県','shikoku':'徳島県 香川県 愛媛県 高知県','kyushu':'福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'}
+          rows=[r for r in json.load(open('branches.json')) if r.get('type')=='営業拠点' and any(r['address'].startswith(p) for p in groups[region].split())]
+          coords=json.load(open('coordinates.json'))
+          features=[]; failures=[]
+          def query(r):
+              lat,lon=coords[r['address']]
+              q={'locations':[{'lat':lat,'lon':lon}],'costing':'auto','contours':[{'time':30},{'time':60}],'polygons':True,'denoise':0,'generalize':10,'costing_options':{'auto':{'use_highways':1.0}}}
+              req=urllib.request.Request('http://127.0.0.1:8002/isochrone',data=json.dumps(q).encode(),headers={'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=90) as response: return json.load(response)
+          for i in range(240):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8002/status',timeout=10): break
+              except Exception: time.sleep(30)
+          else: raise RuntimeError('Routing startup timeout')
+          for r in rows:
+              try:
+                  batch=query(r)['features']
+                  assert sorted(int(f['properties']['contour']) for f in batch)==[30,60]
+                  for f in batch:
+                      assert f['geometry']['type'] in ('Polygon','MultiPolygon')
+                      f['properties'].update(company=r['company'],name=r['name'],minutes=int(f['properties']['contour']),method='Refined Valhalla regional extract; denoise 0; generalize 10m; highways preferred')
+                  features.extend(batch)
+              except Exception as e: failures.append({'name':r['name'],'company':r['company'],'error':str(e)})
+          json.dump({'type':'FeatureCollection','features':features},open(region+'.geojson','w'),ensure_ascii=False)
+          json.dump({'region':region,'requested':len(rows),'success':len(features)//2,'failures':failures},open(region+'-report.json','w'),ensure_ascii=False)
+      - name: Logs
+        if: always()
+        run: docker logs routing > routing.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refined-${{ matrix.region }}
+          path: |
+            *.geojson
+            *-report.json
+            routing.log
