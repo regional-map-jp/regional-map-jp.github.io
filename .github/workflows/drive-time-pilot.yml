@@ -1,0 +1,54 @@
+name: Drive time pilot
+on:
+  push:
+    paths:
+      - '.github/workflows/drive-time-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calculate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install osmnx==2.0.6 scipy
+      - name: Calculate approximate road reachability
+        run: |
+          python - <<'PY'
+          import json
+          import osmnx as ox
+          import networkx as nx
+          import geopandas as gpd
+          from shapely.geometry import Point, mapping
+          from shapely.ops import unary_union
+          rows=json.load(open('branches.json'))
+          coords=json.load(open('coordinates.json'))
+          rows=[r for r in rows if r['type']=='営業拠点' and r['address'].startswith(('東京都','神奈川県')) and r['address'] in coords]
+          assert rows
+          ox.settings.requests_timeout=240
+          ox.settings.log_console=True
+          features=[]
+          for r in rows:
+              lat,lon=coords[r['address']]
+              G=ox.graph.graph_from_point((lat,lon),dist=65000,network_type='drive',custom_filter='["highway"~"motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link"]')
+              G=ox.routing.add_edge_speeds(G,fallback=30)
+              G=ox.routing.add_edge_travel_times(G)
+              n=ox.distance.nearest_nodes(G,lon,lat)
+              d=nx.single_source_dijkstra_path_length(G,n,cutoff=3600,weight='travel_time')
+              for m in (30,60):
+                  points=[Point(G.nodes[k]['x'],G.nodes[k]['y']) for k,t in d.items() if t<=m*60]
+                  p=gpd.GeoSeries(points,crs=4326).to_crs(32654)
+                  geom=unary_union(p.buffer(500).tolist()).simplify(100,preserve_topology=True)
+                  geom=gpd.GeoSeries([geom],crs=32654).to_crs(4326).iloc[0]
+                  features.append(dict(type='Feature',geometry=mapping(geom),properties=dict(company=r['company'],name=r['name'],minutes=m,method='major-road reachable nodes buffered 500m; free-flow estimate')))
+          assert len(features)==2*len(rows)
+          json.dump(dict(type='FeatureCollection',features=features),open('drive-time-pilot.geojson','w'),ensure_ascii=False)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drive-time-pilot
+          path: drive-time-pilot.geojson
