@@ -11,14 +11,18 @@ jobs:
       - name: Calculate two office isochrones
         shell: python
         run: |
-          import json, urllib.request, urllib.parse, time
+          import json, urllib.request, urllib.parse, urllib.error, time
           features=[]
           for company,name,lat,lon in [('ADIS','町田支店',35.554672,139.440247),('AS','横須賀支店',35.280995,139.669661)]:
               query={'locations':[{'lat':lat,'lon':lon}],'costing':'auto','contours':[{'time':30},{'time':60}],'polygons':True,'denoise':0.5,'generalize':50}
-              url='https://valhalla1.openstreetmap.de/isochrone?'+urllib.parse.urlencode({'json':json.dumps(query)})
-              req=urllib.request.Request(url,headers={'User-Agent':'RegionalMapValidation/1.0'})
-              with urllib.request.urlopen(req,timeout=90) as response:
-                  result=json.load(response)
+              url='https://valhalla1.openstreetmap.de/isochrone'
+              req=urllib.request.Request(url,data=json.dumps(query).encode(),headers={'User-Agent':'RegionalMapValidation/1.0','Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=90) as response:
+                      result=json.load(response)
+              except urllib.error.HTTPError as e:
+                  print('Valhalla response:',e.code,e.read().decode(errors='replace'),flush=True)
+                  raise
               for f in result['features']:
                   minutes=int(f['properties']['contour'])
                   if minutes not in (30,60) or f['geometry']['type'] not in ('Polygon','MultiPolygon'):
