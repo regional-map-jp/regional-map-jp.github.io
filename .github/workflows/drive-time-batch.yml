@@ -4,7 +4,7 @@ on:
     inputs:
       offset:
         description: Starting office index (0 based)
-        default: '5'
+        default: '15'
         required: true
       count:
         description: Number of offices (maximum 10)
