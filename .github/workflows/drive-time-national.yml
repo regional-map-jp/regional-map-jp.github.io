@@ -1,0 +1,69 @@
+name: Drive time national
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: drive-time-national
+  cancel-in-progress: false
+jobs:
+  calculate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calculate missing offices and checkpoint
+        shell: python
+        env:
+          ENDPOINT: ${{ secrets.AUTHORIZED_VALHALLA_ISOCHRONE_URL }}
+        run: |
+          import json, os, time, urllib.request, urllib.error, subprocess
+          from pathlib import Path
+          from urllib.parse import urlparse
+          endpoint=os.environ['ENDPOINT']
+          if not endpoint or urlparse(endpoint).hostname in ('valhalla1.openstreetmap.de','valhalla.openstreetmap.de'):
+              raise SystemExit('Configure an authorized non-demo Valhalla endpoint first.')
+          path=Path('drive-time-national.geojson')
+          features=json.loads(path.read_text())['features'] if path.exists() else []
+          rows=[r for r in json.load(open('branches.json')) if r.get('type')=='営業拠点']
+          coords=json.load(open('coordinates.json'))
+          def key(p): return (p['company'],p['name'])
+          def save():
+              path.write_text(json.dumps({'type':'FeatureCollection','features':features},ensure_ascii=False))
+              subprocess.run(['git','add',str(path)],check=True)
+              if subprocess.run(['git','diff','--cached','--quiet']).returncode:
+                  subprocess.run(['git','commit','-m','Checkpoint drive time data'],check=True)
+                  subprocess.run(['git','push'],check=True)
+          subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
+          subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+          failures=[]
+          for r in rows:
+              k=key(r)
+              if {f['properties']['minutes'] for f in features if key(f['properties'])==k}=={30,60}: continue
+              try:
+                  lat,lon=coords[r['address']]
+                  q={'locations':[{'lat':lat,'lon':lon}],'costing':'auto','contours':[{'time':30},{'time':60}],'polygons':True,'denoise':0.5,'generalize':50}
+                  req=urllib.request.Request(endpoint,data=json.dumps(q).encode(),headers={'Content-Type':'application/json','X-Client-Id':'regional-map-jp.github.io'},method='POST')
+                  with urllib.request.urlopen(req,timeout=90) as response: result=json.load(response)
+                  batch=[]
+                  for f in result['features']:
+                      m=int(f['properties']['contour'])
+                      assert m in (30,60) and f['geometry']['type'] in ('Polygon','MultiPolygon')
+                      f['properties'].update(company=k[0],name=k[1],minutes=m,method='Valhalla OSM auto; land clipping not applied')
+                      batch.append(f)
+                  assert sorted(f['properties']['minutes'] for f in batch)==[30,60]
+                  features=[f for f in features if key(f['properties'])!=k]+batch
+                  save()
+              except Exception as e:
+                  failures.append({'company':k[0],'name':k[1],'error':type(e).__name__})
+                  break
+              time.sleep(15)
+          json.dump({'total':len(rows),'complete':sum({f['properties']['minutes'] for f in features if key(f['properties'])==key(r)}=={30,60} for r in rows),'failures':failures},open('drive-time-report.json','w'),ensure_ascii=False)
+          if failures: raise SystemExit('Stopped; rerun after resolving failure')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drive-time-national
+          path: |
+            drive-time-national.geojson
+            drive-time-report.json
